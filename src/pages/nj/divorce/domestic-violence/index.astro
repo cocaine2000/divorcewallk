@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Domestic Violence & Safety' },
+];
+---
+
+<BaseLayout
+  title="NJ Domestic Violence & Restraining Orders in Divorce | DivorceWalk"
+  description="Safety resources, NJ 24/7 Domestic Violence Hotline (1-800-572-7233), TRO/FRO restraining orders under N.J.S.A. 2C:25-17, and mediation exemptions."
+  canonicalPath="/nj/divorce/domestic-violence/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Domestic Violence &amp; Safety</li>
+      </ol>
+    </nav>
+
+    <div class="rounded-2xl border border-alert/40 bg-alert-bg p-6 space-y-2">
+      <h1 class="text-3xl font-bold text-alert sm:text-4xl">Domestic Violence &amp; Restraining Orders in NJ Divorce</h1>
+      <p class="text-base font-semibold text-ink">
+        Immediate danger: Call <a href="tel:911" class="underline text-alert">911</a> · 24/7 Confidential NJ Domestic Violence Hotline: <a href="tel:18005727233" class="whitespace-nowrap underline text-alert">1-800-572-7233 (1-800-572-SAFE)</a> · Deaf Helpline (Videophone): <span class="whitespace-nowrap">1-855-812-1001</span>.
+      </p>
+      <p class="text-xs text-ink-muted">
+        <strong>Digital Safety Tip:</strong> The Quick Exit button (or pressing <code>Esc</code> twice) replaces this tab with <code>weather.gov</code>, but it does <em>not</em> erase earlier browser history. Use a private/incognito window or a safer device if your spouse monitors your browser.
+      </p>
+    </div>
+
+    <ReviewBanner
+      primarySourceLabel="NJ Courts Domestic Violence Self-Help"
+      primarySourceUrl="https://www.njcourts.gov/self-help/domestic-violence"
+    />
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-3 text-sm text-ink-muted leading-relaxed">
+      <h2 class="text-2xl font-bold text-ink">How NJ’s Prevention of Domestic Violence Act Protects You</h2>
+      <p>Under <strong>N.J.S.A. 2C:25-17 et seq.</strong>, a spouse or household member experiencing physical abuse, threats, stalking, harassment, or other predicate acts may apply for a <strong>Temporary Restraining Order (TRO)</strong> at your <a href="/nj/counties/" class="text-sage-dark font-semibold underline">county Superior Court Family Division</a> during business hours or through any local NJ police department 24/7 (docket prefix <code>FV</code>). A court hearing for a <strong>Final Restraining Order (FRO)</strong> is generally scheduled within 10 days.</p>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong class="text-ink">No Forced Mediation:</strong> New Jersey courts prohibit economic or custody mediation when an active domestic violence restraining order exists.</li>
+        <li><strong class="text-ink">Parents’ Education Exemption:</strong> Courts will not require cross-attendance or mandate attendance where an active restraining order applies (<code>N.J.S.A. 2A:34-12.1</code>).</li>
+        <li><strong class="text-ink">2026 Custody Safety Priority:</strong> Under <a href="/nj/divorce/custody/" class="text-sage-dark font-semibold underline">P.L. 2025, c. 316 (N.J.S.A. 9:2-4)</a>, child safety is evaluated as an explicit threshold priority before setting parenting time.</li>
+        <li><strong class="text-ink">Free Legal Help:</strong> Contact <a href="https://www.lsnjlaw.org/" target="_blank" rel="noopener noreferrer" data-umami-event="legal_aid_click" class="text-sage-dark font-semibold underline">Legal Services of NJ (1-888-576-5529) ↗</a> or the NJ Coalition to End Domestic Violence (<a href="https://njcedv.org/" target="_blank" rel="noopener noreferrer" class="text-sage-dark underline">njcedv.org ↗</a>).</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

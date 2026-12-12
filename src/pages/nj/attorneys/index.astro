@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../components/ReviewBanner.astro';
+import { NJ_COUNTIES } from '../../../data/nj/counties';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'New Jersey', href: '/nj/' },
+  { label: 'Attorneys & Local Help' },
+];
+---
+
+<BaseLayout
+  title="NJ Divorce Attorneys, Mediators & Legal Aid by County | DivorceWalk"
+  description="Choose your New Jersey county to find Legal Services of NJ (LSNJ), official County Bar Lawyer Referral Services, Rule 1:40 Mediators, and verified family law attorneys."
+  canonicalPath="/nj/attorneys/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/" class="hover:text-sage hover:underline">New Jersey</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Attorneys &amp; Legal Aid</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">
+        New Jersey Legal Aid, County Bars, Mediators &amp; Attorneys
+      </h1>
+      <p class="text-base text-ink-muted max-w-3xl leading-relaxed">
+        Select your county below to see free regional <strong>Legal Services of New Jersey (LSNJ)</strong> contacts, official <strong>County Bar Lawyer Referral Services</strong>, and our transparent directory framework (strictly separating verified NJ Judiciary credentials from provider-reported details, with zero shared lead-bidding spam).
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Attorney Index"
+        primarySourceUrl="https://www.njcourts.gov/attorneys/attorney-index"
+      />
+    </header>
+
+    <!-- Statewide Official Verification Tools -->
+    <section class="grid gap-4 md:grid-cols-3">
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-sage-dark">Official Credential Check</p>
+        <h2 class="text-lg font-bold text-ink">NJ Courts Statewide Attorney Index</h2>
+        <p class="text-sm text-ink-muted">Verify any NJ attorney’s active standing and NJ Supreme Court Matrimonial Law Certification (R. 1:39) directly.</p>
+        <a href="https://www.njcourts.gov/attorneys/attorney-index" target="_blank" rel="noopener noreferrer" data-umami-event="primary_source_click" class="inline-block pt-1 text-sm font-semibold text-sage-dark underline">Open Attorney Index ↗</a>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-sage-dark">Court-Approved Mediation</p>
+        <h2 class="text-lg font-bold text-ink">NJ Rule 1:40 Family Mediators</h2>
+        <p class="text-sm text-ink-muted">Search court-rostered economic and custody/parenting-time mediators across New Jersey.</p>
+        <a href="https://www.njcourts.gov/courts/family/mediation" target="_blank" rel="noopener noreferrer" data-umami-event="primary_source_click" class="inline-block pt-1 text-sm font-semibold text-sage-dark underline">Open NJ Mediation Roster ↗</a>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-sage-dark">Free Statewide Hotline</p>
+        <h2 class="text-lg font-bold text-ink">LSNJLaw Legal Aid Hotline</h2>
+        <p class="text-sm text-ink-muted">Free civil legal assistance and self-help guidance for qualifying low-income NJ residents: <strong>1-888-576-5529</strong>.</p>
+        <a href="https://www.lsnjlaw.org/" target="_blank" rel="noopener noreferrer" data-umami-event="legal_aid_click" class="inline-block pt-1 text-sm font-semibold text-sage-dark underline">Visit LSNJLaw.org ↗</a>
+      </div>
+    </section>
+
+    <!-- All 21 Counties Chooser -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-ink">Choose Your NJ County Directory</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {NJ_COUNTIES.map((c) => (
+          <a
+            href={`/nj/counties/${c.slug}/divorce-lawyers/`}
+            class="flex flex-col justify-between rounded-xl border border-border bg-surface p-4 hover:border-sage transition-colors"
+          >
+            <div>
+              <div class="flex items-center justify-between text-xs text-ink-muted">
+                <span>{c.seatCity}</span>
+                {c.detailLevel === 'deep' && (
+                  <span class="rounded-full bg-sage-light px-2 py-0.5 font-semibold text-sage-dark">Pilot County</span>
+                )}
+              </div>
+              <div class="mt-1 font-serif text-lg font-bold text-ink">{c.name}</div>
+              <div class="mt-1 text-xs text-ink-muted">{c.barReferralName}</div>
+            </div>
+            <span class="mt-3 text-xs font-semibold text-sage-dark">View Legal Aid, Bar LRS &amp; Directory →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

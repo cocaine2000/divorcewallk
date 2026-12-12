@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Child Support Guidelines' },
+];
+---
+
+<BaseLayout
+  title="NJ Child Support Guidelines & Worksheets | DivorceWalk"
+  description="How New Jersey calculates child support under Rule 5:6A and Appendix IX: income-shares model, Sole vs. Shared Parenting worksheets, and emancipation ages 19–23."
+  canonicalPath="/nj/divorce/child-support/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Child Support Guidelines</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">New Jersey Child Support Guidelines (Rule 5:6A &amp; Appendix IX)</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        New Jersey uses an <strong>Income Shares</strong> model under <strong>NJ Court Rule 5:6A</strong> and <strong>Appendix IX</strong>, designed to ensure children share in the combined net income of both parents just as they would in an intact household.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Child Support Guidelines Calculator"
+        primarySourceUrl="https://www.njchildsupport.org/Resources-Forms/Other-Resources/Guidelines-Calculator"
+      />
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">Sole vs. Shared Parenting Worksheets</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Appendix IX-B provides two worksheets: the <strong>Sole Parenting Worksheet</strong> (when the alternate parent has fewer than 28% of annual overnights — under 104 overnights/year) and the <strong>Shared Parenting Worksheet</strong> (when the alternate parent has at least 28% / 104+ overnights and maintains separate living accommodations for the child).
+        </p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">What Factors Into the Calculation?</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Combined weekly net incomes, mandatory deductions, alimony paid/received, number and ages of children, work-related childcare, children’s health insurance premiums, and parenting-time overnights. High combined net incomes above the Appendix IX-F ceiling are supplemented using statutory factors under <code>N.J.S.A. 2A:34-23</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-3 text-sm text-ink-muted leading-relaxed">
+      <h2 class="text-xl font-bold text-ink">Emancipation &amp; College Support in New Jersey (N.J.S.A. 2A:17-56.67)</h2>
+      <p>In New Jersey, administrative child support generally terminates by operation of law when a child turns <strong>19</strong>, unless extended (up to a hard statutory cap of <strong>age 23</strong>) because the child is still in high school, enrolled full-time in college/post-secondary education, or has a qualifying physical or mental disability.</p>
+      <p>
+        <a href="https://www.njchildsupport.org/Resources-Forms/Other-Resources/Guidelines-Calculator" target="_blank" rel="noopener noreferrer" data-umami-event="official_form_click" class="font-semibold text-sage-dark underline">Open the Official NJ Child Support Guidelines Calculator ↗</a> · <a href="/nj/divorce/custody/" class="font-semibold text-sage-dark underline">See 2026 NJ Custody Law Changes</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Uncontested Divorce' },
+];
+---
+
+<BaseLayout
+  title="Uncontested Divorce in New Jersey: Step by Step | DivorceWalk"
+  description="How an uncontested divorce works in NJ: eligibility, Marital Settlement Agreement (MSA), JEDS filing, service/acknowledgment, and Final Judgment of Divorce."
+  canonicalPath="/nj/divorce/uncontested/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Uncontested Divorce</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Uncontested Divorce in New Jersey: Step-by-Step Guide</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        An <strong>uncontested divorce</strong> means both spouses agree on every single issue — property and debt division, alimony, and (if applicable) custody, parenting time, and child support — and put those terms into a signed written <strong>Marital Settlement Agreement (MSA)</strong> (also called a Property Settlement Agreement / PSA).
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Divorce Self-Help"
+        primarySourceUrl="https://www.njcourts.gov/self-help/divorce"
+      />
+    </header>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-4">
+      <h2 class="text-2xl font-bold text-ink">6 Steps to Complete an Uncontested NJ Divorce</h2>
+      <ol class="list-decimal pl-5 space-y-3 text-sm text-ink-muted leading-relaxed">
+        <li><strong class="text-ink">Confirm Residency &amp; Grounds:</strong> Meet the 12-month NJ residency rule (<code>N.J.S.A. 2A:34-10</code>) and choose a no-fault ground such as 6 months of Irreconcilable Differences (<code>N.J.S.A. 2A:34-2</code>).</li>
+        <li><strong class="text-ink">Draft &amp; Sign Your MSA:</strong> Agree on <a href="/nj/divorce/property/" class="text-sage-dark underline">equitable distribution</a>, <a href="/nj/divorce/alimony/" class="text-sage-dark underline">alimony</a>, <a href="/nj/divorce/custody/" class="text-sage-dark underline">custody</a>, and <a href="/nj/divorce/child-support/" class="text-sage-dark underline">child support</a>. Many amicable couples hire a Rule 1:40 mediator or limited-scope NJ attorney to review the MSA so critical details (like retirement QDROs or mortgage refinancing deadlines) aren’t missed.</li>
+        <li><strong class="text-ink">File Your Complaint &amp; Initial Forms:</strong> Submit the Complaint, <code>CN 10486</code> (CLIS), <code>CN 10888/10889</code> (CDR), and required certifications via <a href="/nj/divorce/forms/" class="text-sage-dark underline">JEDS or your NJ county Family Division</a> ($300, or $325 if custody/parenting time is requested).</li>
+        <li><strong class="text-ink">Serve Your Spouse (or Sign Acknowledgment of Service):</strong> In cooperative cases, the other spouse may sign a notarized Acknowledgment of Service instead of using the County Sheriff (<a href="/nj/divorce/serving-spouse/" class="text-sage-dark underline">NJ service rules</a>).</li>
+        <li><strong class="text-ink">Wait Out the 35-Day Window or File Appearance:</strong> Your spouse either lets the 35 days pass (uncontested/default track with signed MSA) or files an Appearance ($175, or $200 with custody/parenting time) consenting to the MSA.</li>
+        <li><strong class="text-ink">Final Judgment of Divorce (FJD):</strong> Depending on county procedure, the court schedules a brief uncontested hearing (often virtual) or enters the Final Judgment of Divorce on the papers incorporating your signed MSA.</li>
+      </ol>
+    </section>
+
+    <section class="rounded-xl border border-amber-ink/20 bg-amber-bg/70 p-5 text-sm text-ink">
+      <strong>Typical Timing Note:</strong> Many NJ uncontested divorces finalize in roughly <strong>2 to 6 months</strong> depending on county Family Division docket volume and whether forms are complete on first submission.
+    </section>
+  </div>
+</BaseLayout>

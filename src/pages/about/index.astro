@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About DivorceWalk' },
+];
+---
+
+<BaseLayout
+  title="About DivorceWalk: Neutral NJ Divorce Guidance | DivorceWalk"
+  description="Why we built DivorceWalk: neutral, source-linked New Jersey divorce guidance across all 21 counties, with no package to sell and transparent editorial standards."
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <header class="space-y-3">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">About DivorceWalk</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        DivorceWalk (`divorcewalk.com`) was built to solve a simple problem: people facing divorce in New Jersey are caught between hard-to-navigate government portals, law-firm blogs trying to sell retainers, and online form mills trying to sell uncontested packages.
+      </p>
+    </header>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-3 text-sm text-ink-muted leading-relaxed">
+      <h2 class="text-xl font-bold text-ink">Our Core Promise: Neutrality, Provenance &amp; Privacy</h2>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong class="text-ink">No Package to Sell:</strong> Every guide, official CN form link, checklist, and all 21 NJ county court hubs are 100% free.</li>
+        <li><strong class="text-ink">Primary Sources First:</strong> Every statute, court rule, filing fee, and courthouse contact links directly to <code>njcourts.gov</code>, <code>njleg.state.nj.us</code>, or <code>njchildsupport.org</code>.</li>
+        <li><strong class="text-ink">NJ-Licensed Legal Review Standard:</strong> Prior to public launch, every substantive NJ legal guide is scheduled for review by a named, active NJ-licensed family law attorney whose credentials and review date appear transparently on the page.</li>
+        <li><strong class="text-ink">How We Plan to Sustain the Site:</strong> Zero programmatic display ads and zero shared lead-bidding spam. Once traffic and ethics sign-off are complete, we plan to offer optional, clearly labeled flat-fee featured directory listings compliant with <a href="/attorney-advertising/" class="text-sage-dark underline">NJ RPC 7.1–7.4</a>.</li>
+      </ul>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2 text-sm text-ink-muted">
+      <h2 class="text-xl font-bold text-ink">Questions, Corrections or NJ Attorney Reviewer Inquiries?</h2>
+      <p>Use our <a href="/contact/" class="text-sage-dark font-semibold underline">Contact &amp; Corrections page</a> — we welcome feedback from NJ litigants, court staff, librarians, and family law practitioners.</p>
+    </section>
+  </div>
+</BaseLayout>

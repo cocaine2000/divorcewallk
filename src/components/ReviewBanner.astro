@@ -1,0 +1,50 @@
+---
+interface Props {
+  jurisdiction?: string;
+  checkedDate?: string;
+  primarySourceLabel: string;
+  primarySourceUrl: string;
+}
+
+const {
+  jurisdiction = 'New Jersey',
+  checkedDate = 'December 11, 2026',
+  primarySourceLabel,
+  primarySourceUrl,
+} = Astro.props;
+
+const currentPage = encodeURIComponent(Astro.url.pathname);
+---
+
+<aside
+  aria-label="Source provenance and review status"
+  class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-xs text-ink-muted shadow-2xs"
+>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+    <span class="inline-flex items-center gap-1.5 font-semibold text-sage-dark">
+      <span class="h-2 w-2 rounded-full bg-sage" aria-hidden="true"></span>
+      Jurisdiction: {jurisdiction}
+    </span>
+    <span>Checked against official sources: <strong class="text-ink">{checkedDate}</strong></span>
+    <span class="rounded-full bg-amber-bg px-2.5 py-0.5 font-semibold text-amber-ink">
+      Local Preview · Pending Named NJ Attorney Sign-Off
+    </span>
+  </div>
+  <div class="flex flex-wrap items-center gap-4">
+    <a
+      href={primarySourceUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-umami-event="primary_source_click"
+      class="font-semibold text-sage-dark hover:text-ink underline underline-offset-2"
+    >
+      Primary Source: {primarySourceLabel} ↗
+    </a>
+    <a
+      href={`/contact/?page=${currentPage}`}
+      class="text-ink-muted hover:text-ink underline underline-offset-2"
+    >
+      Report an Error
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../../components/ReviewBanner.astro';
+import { NJ_COUNTIES, type CountyHub } from '../../../../../data/nj/counties';
+import { IS_DIRECTORY_PREVIEW_MODE, NJ_STARTER_DIRECTORY } from '../../../../../data/nj/attorneys';
+
+export function getStaticPaths() {
+  return NJ_COUNTIES.map((county) => ({
+    params: { county: county.slug },
+    props: { county },
+  }));
+}
+
+interface Props {
+  county: CountyHub;
+}
+
+const { county } = Astro.props;
+const listings = NJ_STARTER_DIRECTORY.filter((a) => a.countiesServed.includes(county.slug));
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'New Jersey', href: '/nj/' },
+  { label: 'Attorneys & Legal Aid', href: '/nj/attorneys/' },
+  { label: county.name },
+];
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${county.name} NJ Divorce Help & Directory`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: county.legalAidName, url: county.legalAidUrl },
+    { '@type': 'ListItem', position: 2, name: county.barReferralName, url: county.barReferralUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${county.name} NJ Divorce Lawyers, Mediators & Legal Aid | DivorceWalk`}
+  description={`Find Legal Services of NJ, ${county.barReferralName}, Rule 1:40 Mediators, and verified family law professionals serving ${county.name}, NJ.`}
+  canonicalPath={`/nj/counties/${county.slug}/divorce-lawyers/`}
+  noindex={IS_DIRECTORY_PREVIEW_MODE}
+  breadcrumbs={breadcrumbs}
+  jsonLd={itemListJsonLd}
+>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/attorneys/" class="hover:text-sage hover:underline">All 21 County Directories</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">{county.name}</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        {IS_DIRECTORY_PREVIEW_MODE && (
+          <span class="rounded-full bg-amber-bg px-3 py-1 text-xs font-semibold text-amber-ink">
+            Local Preview (noindex) · Sample Private Listings Excluded From Search Engines
+          </span>
+        )}
+        <span class="rounded-full bg-sage-light px-3 py-1 text-xs font-semibold text-sage-dark">
+          Zero Shared Lead Spam · Direct Contact Only
+        </span>
+      </div>
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">
+        {county.name} Divorce Help, Mediators &amp; Attorneys
+      </h1>
+      <p class="text-base text-ink-muted leading-relaxed max-w-3xl">
+        Free regional legal aid and the official {county.name} Bar referral service appear first. Private listings clearly separate <strong>independently checked NJ Judiciary credentials</strong> from <strong>provider-reported details</strong> (languages, consult fees, virtual availability).
+      </p>
+      <ReviewBanner
+        jurisdiction={`${county.name}, NJ`}
+        primarySourceLabel="NJ Courts Attorney Index"
+        primarySourceUrl="https://www.njcourts.gov/attorneys/attorney-index"
+      />
+    </header>
+
+    <!-- Free & Institutional Options First -->
+    <section class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-xl border border-border bg-surface p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-sage-dark">Free / Low-Income Legal Aid</p>
+        <h2 class="mt-1 text-lg font-bold text-ink">{county.legalAidName}</h2>
+        <p class="mt-1 text-sm text-ink-muted">{county.legalAidPhone}</p>
+        <a href={county.legalAidUrl} target="_blank" rel="noopener noreferrer" data-umami-event="legal_aid_click" class="mt-3 inline-block text-sm font-semibold text-sage-dark underline">
+          Check LSNJ Eligibility ↗
+        </a>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">Official County Bar Referral</p>
+        <h2 class="mt-1 text-lg font-bold text-ink">{county.barReferralName}</h2>
+        <p class="mt-1 text-sm text-ink-muted">Direct county bar referral for {county.name} family law consultations.</p>
+        <a href={county.barReferralUrl} target="_blank" rel="noopener noreferrer" data-umami-event="bar_referral_click" class="mt-3 inline-block text-sm font-semibold text-sage-dark underline">
+          Visit County Bar LRS ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Private Listings -->
+    <section class="space-y-4" aria-labelledby="dir-list-heading">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="dir-list-heading" class="text-2xl font-bold text-ink">
+          Private Attorneys &amp; Mediators Serving {county.name}
+        </h2>
+        {listings.length > 0 && (
+          <div class="flex flex-wrap gap-2 text-xs">
+            <label class="dw-chip gap-1.5 rounded-full border border-border bg-surface font-medium cursor-pointer">
+              <input type="checkbox" id="filter-certified" class="accent-sage" />
+              Certified Matrimonial (R. 1:39)
+            </label>
+            <label class="dw-chip gap-1.5 rounded-full border border-border bg-surface font-medium cursor-pointer">
+              <input type="checkbox" id="filter-mediator" class="accent-sage" />
+              Rule 1:40 Mediator
+            </label>
+            <label class="dw-chip gap-1.5 rounded-full border border-border bg-surface font-medium cursor-pointer">
+              <input type="checkbox" id="filter-spanish" class="accent-sage" />
+              Spanish Spoken
+            </label>
+          </div>
+        )}
+      </div>
+
+      {listings.length > 0 ? (
+        <>
+          <div id="directory-cards" class="space-y-4">
+            {listings.map((item) => (
+              <article
+                class="directory-card rounded-xl border border-border bg-surface p-6 shadow-2xs"
+                data-certified={String(item.certifiedMatrimonial)}
+                data-mediator={String(item.rule140Mediator)}
+                data-spanish={String(item.languages.includes('Spanish'))}
+              >
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      {item.certifiedMatrimonial && (
+                        <span class="rounded-full bg-sage text-white px-2.5 py-0.5 text-xs font-semibold">
+                          NJ Supreme Court Certified Matrimonial Law Attorney
+                        </span>
+                      )}
+                      {item.rule140Mediator && (
+                        <span class="rounded-full bg-sage-light text-sage-dark px-2.5 py-0.5 text-xs font-semibold">
+                          Rule 1:40 Family Mediator
+                        </span>
+                      )}
+                    </div>
+                    <h3 class="text-xl font-bold text-ink">{item.name}</h3>
+                    <p class="text-sm font-medium text-ink-muted">{item.firm}</p>
+
+                    <div class="grid gap-1.5 pt-2 text-xs text-ink-muted sm:grid-cols-2">
+                      <p><strong class="text-ink">Office Location:</strong> {item.officeCity}</p>
+                      <p><strong class="text-ink">Counties Served:</strong> {item.countiesServed.map((c) => c[0].toUpperCase() + c.slice(1)).join(', ')}</p>
+                      <p><strong class="text-ink">Judiciary Check:</strong> {item.barStatusChecked} ({item.checkedDate})</p>
+                      <p><strong class="text-ink">Languages (Provider-Reported):</strong> {item.languages.join(', ')}</p>
+                    </div>
+
+                    <p class="text-xs text-ink-muted pt-1">
+                      <strong class="text-ink">Focus Areas (Provider-Reported):</strong> {item.focusAreas.join(' · ')}
+                    </p>
+                    <p class="text-xs text-ink-muted">
+                      {item.consultPolicy} {item.virtualConsult ? '· Virtual consults available' : ''} {item.limitedScopeAvailable ? '· Limited-scope options' : ''}
+                    </p>
+                  </div>
+
+                  <div class="shrink-0 flex flex-col gap-2 sm:items-end">
+                    <a
+                      href={item.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-umami-event="attorney_contact_click"
+                      class="inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg bg-sage px-4 py-2 text-xs font-semibold text-white hover:bg-sage-dark transition-colors"
+                    >
+                      Verify / Visit Profile ↗
+                    </a>
+                    <a href="#claim-listing" class="text-xs text-ink-muted hover:text-ink underline">
+                      Claim or correct listing
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p id="dir-empty" class="hidden rounded-xl border border-border bg-surface p-6 text-sm text-ink-muted">
+            No preview listings match that filter combination. Uncheck a filter or contact {county.barReferralName} above.
+          </p>
+        </>
+      ) : (
+        <div class="rounded-xl border border-border bg-surface p-6 space-y-2">
+          <h3 class="text-lg font-bold text-ink">Verified {county.name} Listings Onboarding Now</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            We are actively verifying NJ Supreme Court Certified Matrimonial Law Attorneys (R. 1:39) and Rule 1:40 Mediators serving {county.name}. In the meantime, use the official <strong>{county.barReferralName}</strong> or <strong>{county.legalAidName}</strong> above, or verify any NJ attorney directly via the <a href="https://www.njcourts.gov/attorneys/attorney-index" target="_blank" rel="noopener noreferrer" class="text-sage-dark font-semibold underline">NJ Courts Attorney Index ↗</a>.
+          </p>
+        </div>
+      )}
+    </section>
+
+    <!-- Claim / Add Free Listing Form -->
+    <section id="claim-listing" class="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-4">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-wider text-sage-dark">
+          For NJ Licensed Family Law Attorneys &amp; Rule 1:40 Mediators
+        </p>
+        <h2 class="text-2xl font-bold text-ink">Claim or Add Your Free Verified Profile ({county.name})</h2>
+        <p class="text-sm text-ink-muted">
+          Basic listings are 100% free with zero competitor ads and zero shared lead-bidding spam. See our <a href="/attorney-advertising/" class="text-sage-dark underline">NJ RPC 7.1–7.4 Directory Standards</a>.
+        </p>
+      </div>
+
+      <form id="claim-form" method="post" action="/contact/" class="grid gap-4 sm:grid-cols-2" novalidate>
+        <div class="dw-field">
+          <label for="att-name" class="block text-sm font-semibold text-ink mb-1">Attorney / Mediator Full Name</label>
+          <input type="text" id="att-name" name="name" required data-error="att-name-err" placeholder="Jane Doe, Esq." class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink" />
+          <div id="att-name-err" class="dw-error-msg"><span role="img" aria-label="Error">⚠</span> Enter your full name as listed with the NJ Bar.</div>
+        </div>
+        <div class="dw-field">
+          <label for="att-email" class="block text-sm font-semibold text-ink mb-1">Firm Email Address</label>
+          <input type="email" id="att-email" name="email" required autocomplete="email" data-error="att-email-err" placeholder="jdoe@lawfirm.com" class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink" />
+          <div id="att-email-err" class="dw-error-msg"><span role="img" aria-label="Error">⚠</span> Enter a valid firm email address.</div>
+        </div>
+        <div class="dw-field sm:col-span-2">
+          <label for="att-notes" class="block text-sm font-semibold text-ink mb-1">Counties Served, Bar Admission Year &amp; Provider-Reported Details</label>
+          <textarea id="att-notes" name="notes" rows="3" required data-error="att-notes-err" placeholder={`e.g., Certified Matrimonial Law Attorney serving ${county.name}, English/Spanish, virtual consults.`} class="w-full rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink"></textarea>
+          <div id="att-notes-err" class="dw-error-msg"><span role="img" aria-label="Error">⚠</span> Include your counties served and bar details for verification.</div>
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+          <button type="submit" class="min-h-[44px] rounded-lg bg-sage px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-dark transition-colors cursor-pointer">
+            Submit Free Listing Request
+          </button>
+          <p id="claim-status" aria-live="polite" class="text-xs font-medium text-sage-dark"></p>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const certCb = document.getElementById('filter-certified') as HTMLInputElement | null;
+    const medCb = document.getElementById('filter-mediator') as HTMLInputElement | null;
+    const spanCb = document.getElementById('filter-spanish') as HTMLInputElement | null;
+    const cards = document.querySelectorAll<HTMLElement>('.directory-card');
+    const emptyMsg = document.getElementById('dir-empty');
+
+    const applyFilters = () => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchCert = !certCb?.checked || card.dataset.certified === 'true';
+        const matchMed = !medCb?.checked || card.dataset.mediator === 'true';
+        const matchSpan = !spanCb?.checked || card.dataset.spanish === 'true';
+        const show = matchCert && matchMed && matchSpan;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      emptyMsg?.classList.toggle('hidden', visible > 0);
+    };
+
+    [certCb, medCb, spanCb].forEach((cb) => cb?.addEventListener('change', applyFilters));
+
+    const claimForm = document.getElementById('claim-form') as HTMLFormElement | null;
+    const claimStatus = document.getElementById('claim-status');
+    claimForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!claimForm.checkValidity()) {
+        (claimForm.querySelector(':invalid') as HTMLElement | null)?.focus();
+        claimForm.reportValidity();
+        return;
+      }
+      if (claimStatus) {
+        claimStatus.textContent =
+          'Local Preview: Request validated! In production, submissions route to our NJ Judiciary active-standing verification queue.';
+      }
+      claimForm.reset();
+    });
+  </script>
+</BaseLayout>

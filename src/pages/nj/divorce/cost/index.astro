@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+import NewsletterCard from '../../../../components/NewsletterCard.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Cost of Divorce in NJ' },
+];
+---
+
+<BaseLayout
+  title="Cost of Divorce in New Jersey (2026 Fees) | DivorceWalk"
+  description="Official NJ divorce court filing fees ($300/$325 complaint, $175/$200 answer), Fee Waiver CN 11208, mediation costs, and typical NJ attorney cost factors."
+  canonicalPath="/nj/divorce/cost/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Cost of Divorce in NJ</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Cost of Divorce in New Jersey: Official Fees &amp; Real Ranges</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        The mandatory baseline cost of a New Jersey divorce is the court filing fee — <strong>$300</strong> for the Complaint (+ <strong>$25</strong> if custody or parenting time is requested) and <strong>$175</strong> for the Defendant’s Answer (+ <strong>$25</strong> if custody or parenting time is at issue). Total out-of-pocket cost depends on whether you resolve terms uncontested, through mediation, or via contested litigation.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Filing Fees Quick List (CN 11112)"
+        primarySourceUrl="https://www.njcourts.gov/forms/11112"
+      />
+    </header>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-4">
+      <h2 class="text-2xl font-bold text-ink">1. Official New Jersey Court Fees (CN 11112)</h2>
+      <div tabindex="0" role="region" aria-labelledby="fees-table-caption" class="dw-table-wrapper">
+        <table class="dw-table">
+          <caption id="fees-table-caption" class="visually-hidden">Official New Jersey Divorce Court Fees</caption>
+          <thead>
+            <tr>
+              <th scope="col">Filing Item</th>
+              <th scope="col">Official Fee</th>
+              <th scope="col">When It Applies</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Complaint for Divorce (Plaintiff)</th>
+              <td data-label="Official Fee" class="font-semibold text-sage-dark">$300</td>
+              <td data-label="When It Applies">Required to open an <code>FM</code> dissolution docket in Superior Court.</td>
+            </tr>
+            <tr>
+              <th scope="row">Parents’ Education Program Fee</th>
+              <td data-label="Official Fee" class="font-semibold text-sage-dark">+$25 per parent</td>
+              <td data-label="When It Applies">Added to Plaintiff ($325) and Defendant ($200) when custody or parenting time is requested (<code>N.J.S.A. 2A:34-12.1</code>).</td>
+            </tr>
+            <tr>
+              <th scope="row">Answer / Counterclaim / Appearance (Defendant)</th>
+              <td data-label="Official Fee" class="font-semibold text-sage-dark">$175</td>
+              <td data-label="When It Applies">Required when responding within 35 days of service (+$25 if custody/parenting time).</td>
+            </tr>
+            <tr>
+              <th scope="row">Filing Fee Waiver (Indigency)</th>
+              <td data-label="Official Fee" class="font-semibold text-sage-dark">$0 (if approved)</td>
+              <td data-label="When It Applies">Qualifying low-income filers submit <a href="https://www.njcourts.gov/forms/11208" target="_blank" rel="noopener noreferrer" data-umami-event="official_form_click" class="text-sage-dark font-semibold underline">CN 11208 ↗</a> (<code>R. 1:13-2</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid gap-4 md:grid-cols-3">
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">Uncontested DIY</h2>
+        <p class="font-serif text-2xl font-bold text-sage-dark">$300 – $525</p>
+        <p class="text-sm text-ink-muted">Court filing fees + optional Sheriff/process-server fee (~$50–$100) using free NJCourts packets or LSNJ guides. See <a href="/nj/divorce/uncontested/" class="text-sage-dark underline">Uncontested Divorce Guide</a>.</p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">Mediated / Limited-Scope</h2>
+        <p class="font-serif text-2xl font-bold text-sage-dark">~$2,500 – $7,500+</p>
+        <p class="text-sm text-ink-muted">Typical combined range for private Rule 1:40 mediation sessions + independent reviewing attorney to draft/check your Marital Settlement Agreement (MSA).</p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">Contested Representation</h2>
+        <p class="font-serif text-2xl font-bold text-sage-dark">$10,000 – $25,000+</p>
+        <p class="text-sm text-ink-muted">Varies widely by dispute complexity (custody evaluations, business/pension appraisals, discovery, motions, MESP, and trial). Always request a written retainer agreement.</p>
+      </div>
+    </section>
+
+    <section class="rounded-xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">Additional Costs People Often Overlook</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink-muted">
+        <li><strong class="text-ink">Service of Process:</strong> County Sheriff civil process fee or private process server (unless spouse signs an Acknowledgment of Service).</li>
+        <li><strong class="text-ink">QDRO Preparation:</strong> Splitting a 401(k) or pension requires a separate Qualified Domestic Relations Order (typically $500–$1,500+ via a QDRO specialist).</li>
+        <li><strong class="text-ink">Appraisals &amp; Experts:</strong> Real estate appraisals, forensic business valuations, or custody experts in disputed cases.</li>
+      </ul>
+    </section>
+
+    <NewsletterCard context="NJ Divorce Cost & Filing Checklist" />
+  </div>
+</BaseLayout>

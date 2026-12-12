@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+import NewsletterCard from '../../../../components/NewsletterCard.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: '2026 NJ Custody Law' },
+];
+---
+
+<BaseLayout
+  title="NJ Custody Law Changes 2026 (P.L. 2025, c. 316) | DivorceWalk"
+  description="Breakdown of NJ’s January 20, 2026 custody law overhaul (P.L. 2025, c. 316 / N.J.S.A. 9:2-4): child safety threshold, child preference, and therapy rules."
+  canonicalPath="/nj/divorce/custody/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">2026 NJ Custody Law</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block rounded-full bg-sage-light px-3 py-1 text-xs font-semibold text-sage-dark">
+        Enacted Statute · P.L. 2025, c. 316 (S4510 / A5761) · Effective January 20, 2026
+      </span>
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">
+        2026 New Jersey Child Custody Law Changes (N.J.S.A. 9:2-4)
+      </h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        Effective <strong>January 20, 2026</strong>, New Jersey enacted <strong>P.L. 2025, c. 316</strong>, restructuring <code>N.J.S.A. 9:2-4</code>. While New Jersey still applies the overarching <strong>“best interests of the child”</strong> standard (with <strong>no automatic 50/50 mandate</strong>), judges must now follow a strengthened child-safety framework. <em>If you have a case that was already pending before January 20, 2026, consult a NJ family law attorney regarding how the amended provisions apply to your matter.</em>
+      </p>
+      <ReviewBanner
+        primarySourceLabel="Enacted Text: P.L. 2025, c. 316"
+        primarySourceUrl="https://pub.njleg.gov/Bills/2024/PL25/316_.HTM"
+      />
+    </header>
+
+    <section class="grid gap-5 md:grid-cols-3">
+      <article class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-sage-dark">Change 1 · Policy Shift</span>
+        <h2 class="text-xl font-bold text-ink">Child Safety as a Threshold Priority</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Previously, statutory policy led with assuring “frequent and continuing contact with both parents.” Amended <code>N.J.S.A. 9:2-4</code> declares a child’s physical and emotional safety paramount and requires courts to evaluate safety risks before setting shared parenting-time arrangements.
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-sage-dark">Change 2 · Record Findings</span>
+        <h2 class="text-xl font-bold text-ink">Weight on a Mature Child’s Preference</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          When a child is of sufficient age and capacity to reason and form an intelligent decision, their expressed preference carries heightened procedural weight — and courts must place clear reasons on the record when ruling contrary to those wishes.
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-sage-dark">Change 3 · Therapy Guardrails</span>
+        <h2 class="text-xl font-bold text-ink">Limits on Court-Ordered Therapy</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Incorporating federal Kayden’s Law safeguards, the statute sets strict requirements — including scientifically valid proof of therapeutic value, good-cause findings, and specific age/consent conditions for certain reunification programs — before ordering non-consensual treatment.
+        </p>
+      </article>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-3">
+      <h2 class="text-2xl font-bold text-ink">Key Custody Rules That Remain in Force</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-ink-muted leading-relaxed">
+        <li><strong class="text-ink">Case-by-Case Best Interests Analysis:</strong> Courts continue to evaluate the statutory factors in <code>N.J.S.A. 9:2-4</code> with no automatic 50/50 physical custody presumption.</li>
+        <li><strong class="text-ink">Interstate Relocation (<em>Bisbing v. Bisbing</em>, 230 N.J. 309 [2017]):</strong> A parent seeking to relocate out of NJ with children over the other parent’s objection must prove the move is in the child’s best interests under <code>N.J.S.A. 9:2-4</code>.</li>
+        <li><strong class="text-ink">Mandatory Parents’ Education Program (N.J.S.A. 2A:34-12.1):</strong> Required ($25/parent) in separate sessions whenever custody or parenting time is at issue, except where excused for good cause or <a href="/nj/divorce/domestic-violence/" class="text-sage-dark underline">active domestic violence restraining orders</a>.</li>
+        <li><strong class="text-ink">Child Support Guidelines:</strong> Parenting-time overnights directly affect Sole vs. Shared Parenting calculations — see our <a href="/nj/divorce/child-support/" class="text-sage-dark underline">NJ Child Support Guidelines Guide</a>.</li>
+      </ul>
+    </section>
+
+    <NewsletterCard context="NJ Custody & Parenting-Time Updates" />
+  </div>
+</BaseLayout>

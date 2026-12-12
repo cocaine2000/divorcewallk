@@ -1,0 +1,119 @@
+---
+interface Props {
+  context?: string;
+}
+
+const { context = 'NJ Divorce Preparation Checklist' } = Astro.props;
+---
+
+<section
+  aria-labelledby="newsletter-heading"
+  class="rounded-2xl border border-sage/25 bg-sage-light/60 p-6 sm:p-8"
+>
+  <div class="grid gap-6 md:grid-cols-12 md:items-center">
+    <div class="md:col-span-7 space-y-2.5">
+      <p class="text-xs font-semibold uppercase tracking-wider text-sage-dark">
+        Free Twice-Monthly NJ Guide · Brevo (Double Opt-In)
+      </p>
+      <h2 id="newsletter-heading" class="text-2xl font-bold text-ink">
+        Get the {context} + NJ rule updates
+      </h2>
+      <p class="text-sm text-ink-muted leading-relaxed">
+        Prefer not to share your email? You can{' '}
+        <a
+          href="/nj-divorce-prep-checklist.html"
+          data-umami-event="checklist_direct_open"
+          class="font-semibold text-sage-dark underline"
+        >
+          open or print the NJ Prep Checklist right now
+        </a>
+        . Or join our calm, twice-monthly NJ newsletter for verified court rule, fee, and statute updates — with individual open tracking disabled.
+      </p>
+      <p class="text-xs text-amber-ink bg-amber-bg border border-amber-ink/20 rounded-lg px-3 py-2">
+        <strong>Privacy Tip:</strong> Use a private email address your spouse cannot access. Double opt-in confirmation is required before receiving any emails.
+      </p>
+    </div>
+
+    <div class="md:col-span-5">
+      <form
+        id="dw-newsletter-form"
+        method="post"
+        action="/privacy/#newsletter-preview"
+        class="space-y-3 rounded-xl border border-border bg-surface p-5 shadow-xs"
+        novalidate
+      >
+        <div class="dw-field">
+          <label for="nl-email" class="block text-sm font-semibold text-ink">
+            Private Email Address
+          </label>
+          <span id="nl-email-hint" class="block text-xs text-ink-muted mt-0.5 mb-1.5">
+            Format: you@example.com (discreet sender: news.divorcewalk.com)
+          </span>
+          <input
+            type="email"
+            id="nl-email"
+            name="email"
+            required
+            autocomplete="email"
+            aria-describedby="nl-email-hint"
+            data-error="nl-email-error"
+            placeholder="you@example.com"
+            class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink"
+          />
+          <div id="nl-email-error" class="dw-error-msg">
+            <span role="img" aria-label="Error">⚠</span> Enter a valid email address such as you@example.com.
+          </div>
+        </div>
+
+        <div class="dw-field">
+          <label for="nl-stage" class="block text-sm font-semibold text-ink mb-1">
+            Where are you in the process? <span class="font-normal text-ink-muted">(Optional)</span>
+          </label>
+          <select
+            id="nl-stage"
+            name="stage"
+            class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink"
+          >
+            <option value="">-- Prefer not to say (NJ general updates) --</option>
+            <option value="exploring">Exploring options / before filing</option>
+            <option value="preparing">Preparing to file in NJ</option>
+            <option value="responded">Served papers / open NJ case</option>
+            <option value="post_divorce">Post-divorce / modifications</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          data-umami-event="newsletter_signup_submit"
+          class="w-full min-h-[44px] rounded-lg bg-sage px-4 py-2.5 text-sm font-semibold text-white hover:bg-sage-dark transition-colors cursor-pointer"
+        >
+          Join Twice-Monthly NJ Updates
+        </button>
+
+        <p id="nl-status" aria-live="polite" class="text-xs text-sage-dark font-medium min-h-4"></p>
+        <p class="text-[11px] text-ink-muted leading-snug">
+          Consent v1.1 · See our <a href="/privacy/" class="underline">Privacy Policy</a>. Zero case details collected.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('dw-newsletter-form') as HTMLFormElement | null;
+  const status = document.getElementById('nl-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      const firstInvalid = form.querySelector(':invalid') as HTMLElement | null;
+      firstInvalid?.focus();
+      form.reportValidity();
+      return;
+    }
+    if (status) {
+      status.innerHTML =
+        'Local Preview: Form validated. Brevo live API endpoint will be connected before launch — meanwhile you can <a href="/nj-divorce-prep-checklist.html" class="underline font-bold">open the NJ Prep Checklist directly</a>.';
+    }
+    form.reset();
+  });
+</script>

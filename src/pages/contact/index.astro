@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Contact & Report an Error' },
+];
+---
+
+<BaseLayout
+  title="Contact & Report a Correction | DivorceWalk"
+  description="Report an outdated NJ courthouse address, broken njcourts.gov form link, or fee change, or contact the DivorceWalk editorial team."
+  canonicalPath="/contact/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 space-y-8">
+    <header class="space-y-3">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Contact &amp; Report an Outdated Fact</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        Spotted a changed NJ Courts phone extension, updated filing fee, or broken form link? Let us know below so we can verify against official sources and update the page. <strong>Please do not submit confidential or personal case details</strong> — DivorceWalk cannot provide legal advice.
+      </p>
+    </header>
+
+    <section id="report-error" class="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-4">
+      <form id="contact-form" method="post" action="/contact/" class="space-y-4" novalidate>
+        <div class="dw-field">
+          <label for="err-page" class="block text-sm font-semibold text-ink mb-1">Page URL (Optional)</label>
+          <input type="text" id="err-page" name="page" placeholder="/nj/counties/middlesex/divorce/" class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink" />
+        </div>
+
+        <div class="dw-field">
+          <label for="err-type" class="block text-sm font-semibold text-ink mb-1">Topic</label>
+          <select id="err-type" name="topic" required data-error="err-type-msg" class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink">
+            <option value="">-- Select a reason --</option>
+            <option value="broken_link">Broken official form or njcourts.gov link</option>
+            <option value="court_info">Outdated courthouse address, hours, or phone extension</option>
+            <option value="legal_update">Fee, statute, or court rule update</option>
+            <option value="directory">NJ attorney / mediator directory inquiry</option>
+            <option value="general">General editorial feedback</option>
+          </select>
+          <div id="err-type-msg" class="dw-error-msg"><span role="img" aria-label="Error">⚠</span> Please select a topic.</div>
+        </div>
+
+        <div class="dw-field">
+          <label for="err-details" class="block text-sm font-semibold text-ink mb-1">Details (No Personal Case Information)</label>
+          <textarea id="err-details" name="details" rows="4" required data-error="err-details-msg" placeholder="Describe what needs updating and include an official njcourts.gov link if available." class="w-full rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink"></textarea>
+          <div id="err-details-msg" class="dw-error-msg"><span role="img" aria-label="Error">⚠</span> Please include a brief description of the correction or question.</div>
+        </div>
+
+        <div class="dw-field">
+          <label for="err-email" class="block text-sm font-semibold text-ink mb-1">Your Email <span class="font-normal text-ink-muted">(Optional — only if you want a follow-up)</span></label>
+          <input type="email" id="err-email" name="email" autocomplete="email" data-error="err-email-msg" placeholder="you@example.com" class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink" />
+          <div id="err-email-msg" class="dw-error-msg"><span role="img" aria-label="Error">⚠</span> Enter a valid email address or leave this field blank.</div>
+        </div>
+
+        <button type="submit" class="min-h-[44px] rounded-lg bg-sage px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-dark cursor-pointer">
+          Send to Editorial Desk
+        </button>
+        <p id="contact-status" aria-live="polite" class="text-xs font-semibold text-sage-dark"></p>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const pageParam = params.get('page');
+    const pageInput = document.getElementById('err-page') as HTMLInputElement | null;
+    if (pageParam && pageInput) pageInput.value = pageParam;
+
+    const cForm = document.getElementById('contact-form') as HTMLFormElement | null;
+    const cStatus = document.getElementById('contact-status');
+    cForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!cForm.checkValidity()) {
+        (cForm.querySelector(':invalid') as HTMLElement | null)?.focus();
+        cForm.reportValidity();
+        return;
+      }
+      if (cStatus) {
+        cStatus.textContent =
+          'Local Preview: Correction report validated! In production, this submits to Cloudflare Workers / corrections@divorcewalk.com.';
+      }
+      cForm.reset();
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Alimony in NJ' },
+];
+---
+
+<BaseLayout
+  title="Alimony in New Jersey: Types, 20-Year Rule & Factors | DivorceWalk"
+  description="Plain-English guide to NJ alimony under N.J.S.A. 2A:34-23: open durational (20+ year rule), limited duration, rehabilitative, reimbursement, and modifications."
+  canonicalPath="/nj/divorce/alimony/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Alimony in NJ</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Alimony &amp; Spousal Support in New Jersey (N.J.S.A. 2A:34-23)</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        New Jersey does <strong>not</strong> use a rigid statutory formula for alimony. Instead, judges weigh statutory factors in <code>N.J.S.A. 2A:34-23</code> (including actual need and ability to pay, marriage length, age/health, marital standard of living, and earning capacities) as updated by New Jersey’s 2014 Alimony Reform Act.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Legislature N.J.S.A. 2A:34-23"
+        primarySourceUrl="https://www.njleg.state.nj.us/"
+      />
+    </header>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-1.5">
+        <h2 class="text-lg font-bold text-ink">1. Open Durational Alimony</h2>
+        <p class="text-sm text-ink-muted">Generally reserved for marriages lasting <strong>20 years or longer</strong> (absent exceptional circumstances). Has no preset end date, but may be modified or terminated upon good-faith retirement, remarriage, or cohabitation.</p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-1.5">
+        <h2 class="text-lg font-bold text-ink">2. Limited Duration Alimony</h2>
+        <p class="text-sm text-ink-muted">For marriages <strong>under 20 years</strong>, duration generally cannot exceed the length of the marriage unless the court finds exceptional circumstances.</p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-1.5">
+        <h2 class="text-lg font-bold text-ink">3. Rehabilitative Alimony</h2>
+        <p class="text-sm text-ink-muted">Short-term support based on a specific plan enabling a spouse to gain education, training, or work experience toward self-sufficiency.</p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-1.5">
+        <h2 class="text-lg font-bold text-ink">4. Reimbursement Alimony</h2>
+        <p class="text-sm text-ink-muted">Compensates a spouse who financially supported the other through an advanced degree or professional license in expectation of shared future earnings.</p>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2.5 text-sm text-ink-muted leading-relaxed">
+      <h2 class="text-xl font-bold text-ink">Temporary Support (*Pendente Lite*) &amp; Modifications</h2>
+      <p>During a pending divorce, either spouse may request temporary <em>pendente lite</em> support to maintain the financial status quo until Final Judgment. Post-judgment alimony can be reviewed for substantial changed circumstances — such as involuntary job loss, retirement at full Social Security age, or cohabitation — unless your MSA expressly includes an anti-<em>Lepis</em> non-modification clause.</p>
+      <p>Prepare for financial discussions by reviewing the <a href="https://www.njcourts.gov/forms/10482" target="_blank" rel="noopener noreferrer" class="text-sage-dark font-semibold underline">Case Information Statement (CN 10482) ↗</a> and our <a href="/nj/divorce/property/" class="text-sage-dark font-semibold underline">Equitable Distribution Guide</a>.</p>
+    </section>
+  </div>
+</BaseLayout>

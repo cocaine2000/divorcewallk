@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../../components/ReviewBanner.astro';
+import NewsletterCard from '../../../../../components/NewsletterCard.astro';
+import { NJ_COUNTIES, type CountyHub } from '../../../../../data/nj/counties';
+
+export function getStaticPaths() {
+  return NJ_COUNTIES.map((county) => ({
+    params: { county: county.slug },
+    props: { county },
+  }));
+}
+
+interface Props {
+  county: CountyHub;
+}
+
+const { county } = Astro.props;
+const nearbyCounties = NJ_COUNTIES.filter((c) => c.slug !== county.slug).slice(0, 6);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'New Jersey', href: '/nj/' },
+  { label: 'All 21 Counties', href: '/nj/counties/' },
+  { label: county.name },
+];
+
+const courthouseJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Courthouse',
+  name: county.courthouseName,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: county.hearingAddress,
+    addressRegion: 'NJ',
+    addressCountry: 'US',
+  },
+  telephone: county.mainPhone,
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:30',
+    closes: '16:30',
+  },
+  url: county.officialCourtUrl,
+};
+---
+
+<BaseLayout
+  title={`${county.name} NJ Divorce Court & Filing Hub | DivorceWalk`}
+  description={`${county.name} (${county.seatCity}) NJ Family Division courthouse address, phone, JEDS filing, Ombudsman, Bar referral, and legal aid.`}
+  canonicalPath={`/nj/counties/${county.slug}/divorce/`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={courthouseJsonLd}
+>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/counties/" class="hover:text-sage hover:underline">All 21 Counties</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">{county.name}</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full bg-sage-light px-3 py-1 text-xs font-semibold text-sage-dark">
+          {county.vicinage} · {county.seatCity}, NJ
+        </span>
+        <span class="rounded-full bg-surface border border-border px-3 py-1 text-xs font-medium text-ink-muted">
+          {county.detailLevel === 'deep' ? 'Deep Pilot Hub' : 'County Basics Hub'}
+        </span>
+      </div>
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">
+        Divorce Filing &amp; Family Court Hub: {county.name}, NJ
+      </h1>
+      <p class="text-base text-ink-muted leading-relaxed max-w-3xl">
+        Source-linked Family Division courthouse contact details, JEDS electronic filing steps, venue rules, Sheriff civil process, County Bar referral, and Legal Services of NJ for {county.name}.
+      </p>
+      <ReviewBanner
+        jurisdiction={`${county.name}, New Jersey`}
+        checkedDate="December 11, 2026"
+        primarySourceLabel={`NJ Courts ${county.name}`}
+        primarySourceUrl={county.officialCourtUrl}
+      />
+    </header>
+
+    <!-- Primary Court Card -->
+    <section aria-labelledby="court-office-heading" class="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-2xs space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-border pb-5">
+        <div>
+          <h2 id="court-office-heading" class="text-2xl font-bold text-ink">
+            {county.courthouseName}
+          </h2>
+          <p class="mt-1 text-sm text-ink-muted">{county.hours}</p>
+        </div>
+        <a
+          href={county.officialCourtUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event="court_office_click"
+          class="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg bg-sage px-4 py-2 text-sm font-semibold text-white hover:bg-sage-dark transition-colors shrink-0"
+        >
+          Official NJ Courts Page ↗
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="space-y-1.5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-sage-dark">
+            Courthouse / Hearing Address
+          </h3>
+          <p class="text-sm font-semibold text-ink">{county.hearingAddress}</p>
+          <p class="text-sm text-ink-muted">
+            Main Phone: <a href={`tel:${county.mainPhone.replace(/[^0-9]/g, '')}`} class="whitespace-nowrap font-semibold text-ink underline">{county.mainPhone}</a>
+          </p>
+          <p class="text-xs text-ink-muted">{county.familyOfficeExt}</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-sage-dark">
+            How to File (JEDS vs. Intake)
+          </h3>
+          <p class="text-sm text-ink-muted leading-relaxed">{county.filingGuidance}</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-sage-dark">
+            Mailing &amp; Visit Logistics
+          </h3>
+          <p class="text-sm text-ink-muted leading-relaxed">{county.mailingNote}</p>
+          <p class="text-xs text-ink-muted pt-1"><strong class="text-ink">Transit &amp; Arrival:</strong> {county.localLogistics}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue + Local Support -->
+    <section class="grid gap-5 md:grid-cols-2">
+      <div class="rounded-xl border border-border bg-surface p-6 space-y-3">
+        <h2 class="text-xl font-bold text-ink">Step 1: Confirm {county.name} Venue (Rule 5:7-1)</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Under <strong>NJ Court Rule 5:7-1</strong>, venue generally belongs in {county.name} if the filing spouse (plaintiff) was domiciled in {county.name} when the cause of action arose. Filing fee: <strong>$300</strong> (+ <strong>$25</strong> if custody or parenting time is requested). Defendant response: <strong>$175</strong> (+ <strong>$25</strong> in custody/parenting-time cases).
+        </p>
+        <div class="pt-1 flex flex-wrap gap-3 text-sm font-semibold">
+          <a href="/nj/divorce/forms/" class="text-sage-dark underline">Official CN Forms →</a>
+          <a href="/nj/divorce/cost/" class="text-ink-muted hover:text-ink underline">Fees &amp; Fee Waiver</a>
+          <a href="/nj/divorce/respond/" class="text-ink-muted hover:text-ink underline">35-Day Response</a>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-border bg-surface p-6 space-y-3">
+        <h2 class="text-xl font-bold text-ink">Step 2: Local Court &amp; Service Resources</h2>
+        <ul class="space-y-2.5 text-sm text-ink-muted">
+          <li>
+            <strong class="text-ink">Court Ombudsman:</strong> Neutral procedural help for self-represented filers (no legal advice).{' '}
+            <a href={county.ombudsmanUrl} target="_blank" rel="noopener noreferrer" data-umami-event="court_office_click" class="text-sage-dark underline">Find {county.vicinage} Ombudsman ↗</a>
+          </li>
+          <li><strong class="text-ink">Serving Your Spouse:</strong> {county.sheriffNote} (<a href="/nj/divorce/serving-spouse/" class="text-sage-dark underline">NJ service rules</a>)</li>
+          <li><strong class="text-ink">Parents’ Education Program:</strong> Required ($25/parent) when custody or parenting time is at issue (exemptions apply for active domestic violence orders).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Local Help Cards -->
+    <section aria-labelledby="local-help-heading" class="space-y-4">
+      <h2 id="local-help-heading" class="text-2xl font-bold text-ink">
+        Free Legal Aid, County Bar Referral &amp; {county.name} Directory
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-border bg-surface p-5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="inline-block rounded-md bg-sage-light px-2.5 py-0.5 text-xs font-semibold text-sage-dark">Free / Low-Income Help</span>
+            <h3 class="text-lg font-bold text-ink">{county.legalAidName}</h3>
+            <p class="text-sm text-ink-muted">{county.legalAidPhone}</p>
+          </div>
+          <a href={county.legalAidUrl} target="_blank" rel="noopener noreferrer" data-umami-event="legal_aid_click" class="mt-4 text-sm font-semibold text-sage-dark underline">
+            Visit LSNJLaw.org ↗
+          </a>
+        </div>
+
+        <div class="rounded-xl border border-border bg-surface p-5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="inline-block rounded-md bg-paper border border-border px-2.5 py-0.5 text-xs font-semibold text-ink">County Bar Referral</span>
+            <h3 class="text-lg font-bold text-ink">{county.barReferralName}</h3>
+            <p class="text-sm text-ink-muted">Official county bar route for connecting with licensed {county.name} family law attorneys.</p>
+          </div>
+          <a href={county.barReferralUrl} target="_blank" rel="noopener noreferrer" data-umami-event="bar_referral_click" class="mt-4 text-sm font-semibold text-sage-dark underline">
+            Open County Bar LRS ↗
+          </a>
+        </div>
+
+        <div class="rounded-xl border border-sage/30 bg-sage-light/40 p-5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="inline-block rounded-md bg-sage px-2.5 py-0.5 text-xs font-semibold text-white">Local Directory</span>
+            <h3 class="text-lg font-bold text-ink">{county.name} Attorneys &amp; Mediators</h3>
+            <p class="text-sm text-ink-muted">Compare NJ Supreme Court Certified Matrimonial Attorneys (R. 1:39) and Rule 1:40 Mediators.</p>
+          </div>
+          <a href={`/nj/counties/${county.slug}/divorce-lawyers/`} class="mt-4 whitespace-nowrap text-sm font-semibold text-sage-dark underline">
+            Open {county.name.replace(' County', '')} Directory →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 21 Counties Switcher -->
+    <section class="rounded-xl border border-border bg-surface p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-semibold text-ink">Browse Other New Jersey Counties</span>
+        <a href="/nj/counties/" class="text-xs font-semibold text-sage-dark underline">View all 21 counties →</a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {nearbyCounties.map((other) => (
+          <a href={`/nj/counties/${other.slug}/divorce/`} class="dw-chip rounded-lg border border-border bg-paper text-xs font-medium text-ink hover:border-sage hover:text-sage-dark">
+            {other.name} ({other.seatCity})
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <NewsletterCard context={`${county.name} Divorce Checklist`} />
+  </div>
+</BaseLayout>

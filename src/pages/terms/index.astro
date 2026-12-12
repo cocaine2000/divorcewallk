@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Terms of Use & Legal Disclaimer' },
+];
+---
+
+<BaseLayout
+  title="Terms of Use & Legal Information Disclaimer | DivorceWalk"
+  description="DivorceWalk Terms of Use and Unauthorized Practice of Law (UPL) disclaimer: general New Jersey legal information only, not legal advice."
+  canonicalPath="/terms/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-6 text-sm text-ink-muted leading-relaxed">
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Terms of Use &amp; Legal Information Disclaimer</h1>
+      <p class="text-xs text-ink-muted">Preview Draft — Subject to NJ Counsel Review Before Public Launch</p>
+    </header>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">1. Not Legal Advice &amp; No Attorney-Client Relationship</h2>
+      <p>DivorceWalk is an independent legal information website, not a law firm or lawyer referral service. Content on this site provides general procedural and statutory information for educational purposes only. Viewing this site, downloading checklists, or contacting a listed professional does not create an attorney-client relationship with DivorceWalk.</p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">2. Verify Deadlines &amp; Court Rules Directly</h2>
+      <p>New Jersey statutes, filing fees, court forms, and vicinage practices change periodically. While we cite primary sources and review pages regularly, always confirm filing deadlines and requirements directly with the New Jersey Superior Court Family Division or a licensed NJ family law attorney.</p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">3. External Links</h2>
+      <p>Links to <code>njcourts.gov</code>, <code>njleg.state.nj.us</code>, <code>lsnjlaw.org</code>, county bar associations, and private firm websites are provided for reader convenience. DivorceWalk does not control external websites.</p>
+    </section>
+  </div>
+</BaseLayout>

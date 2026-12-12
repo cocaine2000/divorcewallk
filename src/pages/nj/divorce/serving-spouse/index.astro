@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Serving Your Spouse' },
+];
+---
+
+<BaseLayout
+  title="Serving Divorce Papers in New Jersey (R. 4:4) | DivorceWalk"
+  description="How to legally serve your spouse in New Jersey: 15-day summons rule (R. 4:4-1), Sheriff vs. process server, Acknowledgment of Service, and missing spouse rules."
+  canonicalPath="/nj/divorce/serving-spouse/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Serving Your Spouse</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Serving Divorce Papers in New Jersey (Rule 4:4 &amp; Rule 5:4-1)</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        Filing your Complaint starts the court docket, but your case cannot move forward until your spouse is formally notified (“served”) under <strong>NJ Court Rules 4:4 and 5:4-1</strong>. Under <code>R. 4:4-1</code>, the Summons must be issued within <strong>15 days</strong> of your Track Assignment Notice to avoid administrative dismissal for lack of prosecution.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Rules of Court (Part IV & V)"
+        primarySourceUrl="https://www.njcourts.gov/attorneys/rules-of-court"
+      />
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-3">
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">1. Acknowledgment of Service</h2>
+        <p class="text-sm text-ink-muted">In cooperative cases, your spouse (or their attorney) signs an Acknowledgment of Service confirming receipt of the Summons and Complaint — avoiding Sheriff or process-server costs.</p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">2. Sheriff or Process Server</h2>
+        <p class="text-sm text-ink-muted">Personal delivery by the <a href="/nj/counties/" class="text-sage-dark underline">County Sheriff’s Civil Process Unit</a> or a competent adult / private process server who is <em>not</em> a party to the case (<code>R. 4:4-3</code>). You cannot personally hand the papers to your spouse.</p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">3. Diligent Inquiry / Substituted Service</h2>
+        <p class="text-sm text-ink-muted">If your spouse cannot be located, you must document a “diligent inquiry” (postal, DMV, military, family checks) and request court permission for substituted service or publication.</p>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">Filing Proof of Service &amp; Starting the 35-Day Clock</h2>
+      <p class="text-sm text-ink-muted leading-relaxed">
+        Once service is completed, file the signed <strong>Affidavit/Proof of Service</strong> (or signed Acknowledgment of Service) with the Family Division via JEDS. Proper service starts your spouse’s <a href="/nj/divorce/respond/" class="text-sage-dark font-semibold underline">35-day response deadline</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../components/ReviewBanner.astro';
+import { NJ_COUNTIES } from '../../data/nj/counties';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'New Jersey' },
+];
+---
+
+<BaseLayout
+  title="New Jersey Divorce & Family Law Hub | DivorceWalk"
+  description="Complete index of DivorceWalk’s New Jersey divorce guides, official CN forms, 2026 custody law, cost breakdown, and all 21 county Family Division court hubs."
+  canonicalPath="/nj/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">New Jersey</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">New Jersey Divorce &amp; Family Law Hub</h1>
+      <p class="text-base text-ink-muted max-w-3xl leading-relaxed">
+        Every New Jersey divorce topic organized from pre-filing eligibility through final judgment, backed by direct citations to <code>njcourts.gov</code> and the New Jersey Revised Statutes.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Divorce Self-Help"
+        primarySourceUrl="https://www.njcourts.gov/self-help/divorce"
+      />
+    </header>
+
+    <section class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-border bg-surface p-6 space-y-3">
+        <h2 class="text-xl font-bold text-ink">A. Starting, Filing &amp; Process</h2>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/nj/divorce/" class="font-semibold text-sage-dark underline">Statewide NJ Divorce Navigator</a> — residency, grounds, venue &amp; full timeline</li>
+          <li><a href="/nj/divorce/cost/" class="font-semibold text-sage-dark underline">Cost of Divorce in NJ</a> — $300/$325/$175/$200 official fees &amp; waivers</li>
+          <li><a href="/nj/divorce/forms/" class="font-semibold text-sage-dark underline">NJ Forms &amp; JEDS Hub</a> — direct links to CN 10486, CN 10482, CN 10888, CN 11208</li>
+          <li><a href="/nj/divorce/serving-spouse/" class="font-semibold text-sage-dark underline">Serving Your Spouse (R. 4:4)</a> — 15-day summons issuance &amp; proof of service</li>
+          <li><a href="/nj/divorce/respond/" class="font-semibold text-sage-dark underline">Served Papers? (35-Day Guide)</a> — Answer, Counterclaim &amp; Default</li>
+          <li><a href="/nj/divorce/uncontested/" class="font-semibold text-sage-dark underline">Uncontested Divorce Step by Step</a> — Marital Settlement Agreement (MSA)</li>
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-border bg-surface p-6 space-y-3">
+        <h2 class="text-xl font-bold text-ink">B. Children, Finances &amp; Safety</h2>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/nj/divorce/custody/" class="font-semibold text-sage-dark underline">2026 NJ Custody Law (P.L. 2025, c. 316)</a> — safety threshold &amp; Bisbing relocation</li>
+          <li><a href="/nj/divorce/child-support/" class="font-semibold text-sage-dark underline">NJ Child Support Guidelines</a> — Appendix IX income shares &amp; emancipation</li>
+          <li><a href="/nj/divorce/alimony/" class="font-semibold text-sage-dark underline">Alimony in NJ (N.J.S.A. 2A:34-23)</a> — 4 statutory types &amp; 20-year rule</li>
+          <li><a href="/nj/divorce/property/" class="font-semibold text-sage-dark underline">Equitable Distribution (N.J.S.A. 2A:34-23.1)</a> — home, debts, pensions &amp; QDROs</li>
+          <li><a href="/nj/divorce/domestic-violence/" class="font-semibold text-sage-dark underline">Domestic Violence &amp; Restraining Orders</a> — PDVA protections &amp; 24/7 hotlines</li>
+          <li><a href="/nj/divorce/glossary/" class="font-semibold text-sage-dark underline">Plain-English NJ Divorce Glossary</a> — CIS, MESP, JEDS, FJD &amp; dockets</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl font-bold text-ink">All 21 New Jersey County Court Hubs</h2>
+        <a href="/nj/counties/" class="text-sm font-semibold text-sage-dark underline">Open Searchable 21-County Directory →</a>
+      </div>
+      <div class="grid gap-2.5 sm:grid-cols-3 md:grid-cols-4 text-sm">
+        {NJ_COUNTIES.map((c) => (
+          <a
+            href={`/nj/counties/${c.slug}/divorce/`}
+            class="flex items-center justify-between rounded-lg border border-border bg-paper px-3 py-2.5 font-medium text-ink hover:border-sage hover:text-sage-dark"
+          >
+            <span>{c.name.replace(' County', '')}</span>
+            <span class="text-[11px] text-ink-muted">{c.seatCity}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

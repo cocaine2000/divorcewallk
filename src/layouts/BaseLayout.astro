@@ -1,0 +1,354 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/600.css';
+import '@fontsource/newsreader/700.css';
+import '../styles/global.css';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  noindex = false,
+  breadcrumbs,
+  jsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://divorcewalk.com');
+const canonicalUrl = new URL(canonicalPath, siteBase).toString();
+const ogImageUrl = new URL('/og-default.svg', siteBase).toString();
+const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/nj/divorce/', label: 'NJ Guide' },
+  { href: '/nj/counties/', label: 'All 21 Counties' },
+  { href: '/nj/divorce/forms/', label: 'Forms' },
+  { href: '/nj/divorce/respond/', label: 'Served Papers?' },
+  { href: '/nj/divorce/custody/', label: '2026 Custody' },
+  { href: '/nj/attorneys/', label: 'Directory' },
+];
+
+const schemas: Array<Record<string, unknown>> = [];
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) schemas.push(...jsonLd);
+  else schemas.push(jsonLd);
+}
+if (breadcrumbs && breadcrumbs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.label,
+      ...(crumb.href ? { item: new URL(crumb.href, siteBase).toString() } : {}),
+    })),
+  });
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#1b6b63" />
+
+    {umamiId && (
+      <script
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id={umamiId}
+      ></script>
+    )}
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="min-h-screen flex flex-col bg-paper text-ink">
+    <a
+      href="#main-content"
+      class="visually-hidden focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-sage focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Compact single-row sticky header -->
+    <header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <a href="/" class="flex items-center gap-2.5 text-ink no-underline group shrink-0">
+          <span
+            aria-hidden="true"
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-sage text-white font-serif font-bold text-lg shadow-xs shrink-0"
+          >
+            D
+          </span>
+          <span class="flex flex-col leading-tight whitespace-nowrap">
+            <span class="font-serif text-lg font-bold tracking-tight text-ink group-hover:text-sage transition-colors">
+              DivorceWalk
+            </span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+              New Jersey · 21 Counties
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === '/nj/divorce/'
+                ? currentPath === '/nj/divorce/' || currentPath === '/nj/'
+                : link.href === '/nj/counties/'
+                  ? currentPath.startsWith('/nj/counties/') && !currentPath.includes('/divorce-lawyers/')
+                  : link.href === '/nj/attorneys/'
+                    ? currentPath === '/nj/attorneys/' || currentPath.includes('/divorce-lawyers/')
+                    : currentPath === link.href;
+            return (
+              <a
+                href={link.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                  isActive
+                    ? 'bg-sage-light text-sage-dark'
+                    : 'text-ink-muted hover:bg-paper hover:text-ink',
+                ]}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="quick-exit-btn"
+            title="Immediately leave this site and open weather.gov (or press Esc twice). Use a private window to avoid browser history."
+            class="inline-flex items-center gap-1.5 whitespace-nowrap min-h-[38px] rounded-md border border-alert/35 bg-alert-bg px-3 py-1.5 text-xs font-semibold text-alert hover:bg-alert hover:text-white transition-colors cursor-pointer"
+          >
+            <span aria-hidden="true">↗</span>
+            <span>Quick Exit</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            popovertarget="mobile-nav-drawer"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+            class="lg:hidden inline-flex items-center justify-center whitespace-nowrap min-h-[38px] rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-ink hover:bg-paper cursor-pointer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Native HTML Popover mobile navigation drawer -->
+    <nav
+      id="mobile-nav-drawer"
+      popover="auto"
+      aria-label="Mobile navigation"
+      class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl border border-border bg-surface p-5 shadow-xl backdrop:bg-ink/40"
+    >
+      <div class="flex items-center justify-between border-b border-border pb-3 mb-3">
+        <span class="font-serif text-lg font-bold text-ink">DivorceWalk — NJ</span>
+        <button
+          type="button"
+          popovertarget="mobile-nav-drawer"
+          popovertargetaction="hide"
+          class="min-h-[38px] rounded-md px-3 py-1 text-sm text-ink-muted hover:bg-paper cursor-pointer"
+        >
+          Close ✕
+        </button>
+      </div>
+      <ul class="space-y-1">
+        <li><a href="/nj/" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-sage-light">NJ State Hub</a></li>
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-sage-light hover:text-sage-dark"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <li class="border-t border-border pt-2 mt-2">
+          <a href="/about/" class="block rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-paper">About &amp; Editorial Standards</a>
+        </li>
+        <li>
+          <a href="/contact/" class="block rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-paper">Contact / Report an Error</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Safety, UPL Disclaimer & Site Footer -->
+    <footer class="mt-16 border-t border-border bg-ink text-white">
+      <div class="border-b border-white/15 bg-sage-dark/95">
+        <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p class="font-medium text-white leading-relaxed">
+            <strong>Need immediate safety help in NJ?</strong> 24/7 NJ Domestic Violence Hotline:
+            <a href="tel:18005727233" class="whitespace-nowrap underline font-bold text-white ml-1">1-800-572-7233 (1-800-572-SAFE)</a>
+            <span class="text-white/85"> · Deaf: <span class="whitespace-nowrap">1-855-812-1001</span> · Emergency: 911</span>
+          </p>
+          <a
+            href="/nj/divorce/domestic-violence/"
+            class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-white underline hover:text-sage-light"
+          >
+            DV &amp; Restraining Orders →
+          </a>
+        </div>
+      </div>
+
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
+        <div class="md:col-span-2 space-y-3">
+          <div class="font-serif text-xl font-bold">DivorceWalk</div>
+          <p class="text-sm text-white/80 leading-relaxed max-w-md">
+            Calm, neutral, source-linked New Jersey divorce guidance across all 21 counties — with no hidden package to sell.
+          </p>
+          <p class="rounded-lg border border-white/15 bg-white/5 p-3 text-xs text-white/80 leading-relaxed">
+            <strong>General Legal Information, Not Legal Advice:</strong> DivorceWalk provides plain-English procedural information linked to official New Jersey statutes and court rules. Using this site does not create an attorney-client relationship. Quick Exit replaces the current page in your tab history but does not clear earlier browser history — use a private window if safety is a concern.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-sans text-xs font-semibold uppercase tracking-wider text-white/65 mb-3">
+            New Jersey Guides
+          </h2>
+          <ul class="space-y-2 text-sm text-white/85">
+            <li><a href="/nj/" class="hover:text-white hover:underline">NJ State Hub</a></li>
+            <li><a href="/nj/divorce/" class="hover:text-white hover:underline">NJ Divorce Navigator</a></li>
+            <li><a href="/nj/divorce/cost/" class="hover:text-white hover:underline">Cost &amp; Filing Fees</a></li>
+            <li><a href="/nj/divorce/uncontested/" class="hover:text-white hover:underline">Uncontested Divorce</a></li>
+            <li><a href="/nj/divorce/custody/" class="hover:text-white hover:underline">2026 Custody Law</a></li>
+            <li><a href="/nj/divorce/alimony/" class="hover:text-white hover:underline">Alimony &amp; Support</a></li>
+            <li><a href="/nj/divorce/property/" class="hover:text-white hover:underline">Equitable Distribution</a></li>
+            <li><a href="/nj/divorce/glossary/" class="hover:text-white hover:underline">NJ Divorce Glossary</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-sans text-xs font-semibold uppercase tracking-wider text-white/65 mb-3">
+            Counties &amp; Trust
+          </h2>
+          <ul class="space-y-2 text-sm text-white/85">
+            <li><a href="/nj/counties/" class="hover:text-white hover:underline">All 21 NJ Counties</a></li>
+            <li><a href="/nj/attorneys/" class="hover:text-white hover:underline">Attorneys &amp; Legal Aid</a></li>
+            <li><a href="/about/" class="hover:text-white hover:underline">About DivorceWalk</a></li>
+            <li><a href="/contact/" class="hover:text-white hover:underline">Contact / Report Error</a></li>
+            <li><a href="/editorial-policy/" class="hover:text-white hover:underline">Editorial Standards</a></li>
+            <li><a href="/privacy/" class="hover:text-white hover:underline">Privacy Policy</a></li>
+            <li><a href="/terms/" class="hover:text-white hover:underline">Terms &amp; Disclaimer</a></li>
+            <li><a href="/attorney-advertising/" class="hover:text-white hover:underline">Attorney Advertising</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10">
+        <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <span>© 2026 DivorceWalk · Complete New Jersey Local Preview (21 Counties)</span>
+          <span>Self-hosted fonts · Cookie-free Umami analytics · Zero ad trackers</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quick Exit, Popover aria-expanded Sync & Form ARIA Sync -->
+    <script>
+      const quickExit = () => {
+        try {
+          sessionStorage.clear();
+        } catch {}
+        window.location.replace('https://www.weather.gov');
+      };
+
+      document.getElementById('quick-exit-btn')?.addEventListener('click', quickExit);
+
+      let lastEscTime = 0;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const now = Date.now();
+          if (now - lastEscTime < 600) quickExit();
+          lastEscTime = now;
+        }
+      });
+
+      // Keep mobile menu aria-expanded synchronized with popover toggle
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      drawer?.addEventListener('toggle', (event) => {
+        const isOpen = (event as ToggleEvent).newState === 'open';
+        menuBtn?.setAttribute('aria-expanded', String(isOpen));
+        if (!isOpen) menuBtn?.focus();
+      });
+
+      // Sync aria-invalid & aria-describedby with :user-invalid
+      const linkError = (el: HTMLElement, shown: boolean) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const syncAria = (target: EventTarget | null) => {
+        if (!(target instanceof HTMLElement)) return;
+        if (!target.matches('input, select, textarea')) return;
+        const invalid = target.matches(':user-invalid');
+        target.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        linkError(target, invalid);
+      };
+
+      document.querySelectorAll('input, select, textarea').forEach((el) => {
+        el.setAttribute('aria-invalid', 'false');
+      });
+      document.addEventListener('blur', (e) => syncAria(e.target), true);
+      document.addEventListener('input', (e) => syncAria(e.target));
+      document.addEventListener('change', (e) => syncAria(e.target), true);
+      document.addEventListener('invalid', (e) => syncAria(e.target), true);
+    </script>
+  </body>
+</html>

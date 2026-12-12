@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'NJ Divorce Glossary' },
+];
+
+const terms = [
+  { term: 'CIS (Case Information Statement — CN 10482)', def: 'Mandatory detailed financial disclosure of income, monthly budget, assets, and debts required under Rule 5:5-2 in contested financial divorces.' },
+  { term: 'CDR (Complementary Dispute Resolution — CN 10888/10889)', def: 'Court-encouraged alternatives to trial such as mediation and arbitration; filing spouses must certify they reviewed CDR alternatives (Rule 5:4-2(h)).' },
+  { term: 'Dissolution (FM Docket)', def: 'New Jersey’s official court term for divorce or dissolution of a civil union. Non-dissolution custody/support cases use FD; domestic violence uses FV.' },
+  { term: 'Divorce from Bed and Board (N.J.S.A. 2A:34-3)', def: 'New Jersey’s limited divorce — resolves financial and custody issues by court order while keeping the spouses legally married (NJ has no statutory “legal separation”).' },
+  { term: 'Equitable Distribution (N.J.S.A. 2A:34-23.1)', def: 'Fair (not automatically 50/50) court division of marital assets and marital debts.' },
+  { term: 'FJD (Final Judgment of Divorce)', def: 'The signed court order that legally ends the marriage and incorporates your Marital Settlement Agreement or trial decision.' },
+  { term: 'JEDS (Judiciary Electronic Document Submission)', def: 'New Jersey Courts’ online portal allowing self-represented litigants to submit divorce pleadings and PDFs electronically.' },
+  { term: 'MESP / ESP (Matrimonial Early Settlement Panel — R. 5:5-5)', def: 'Mandatory settlement conference in contested financial divorces where experienced volunteer matrimonial attorneys give non-binding settlement recommendations.' },
+  { term: 'MSA / PSA (Marital or Property Settlement Agreement)', def: 'The signed written contract resolving all financial, property, support, and custody terms of a divorce.' },
+  { term: 'Pendente Lite', def: 'Temporary court orders (for support, custody, or counsel fees) put in place while a divorce is pending before Final Judgment.' },
+  { term: 'QDRO (Qualified Domestic Relations Order)', def: 'A specialized post-divorce court order required to divide employer-sponsored retirement plans (such as 401(k)s or pensions) without early-withdrawal tax penalties.' },
+  { term: 'Vicinage', def: 'One of New Jersey’s 15 judicial administrative districts grouping the state’s 21 counties.' },
+];
+---
+
+<BaseLayout
+  title="Plain-English New Jersey Divorce Glossary | DivorceWalk"
+  description="Clear definitions of New Jersey divorce acronyms and terms: CIS, MESP/ESP, JEDS, FJD, MSA, QDRO, FM/FD/FV dockets, and Divorce from Bed and Board."
+  canonicalPath="/nj/divorce/glossary/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Glossary</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Plain-English New Jersey Divorce Glossary</h1>
+      <p class="text-base text-ink-muted">Common New Jersey Superior Court Family Division terms, CN forms, and docket prefixes translated into plain English.</p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Glossary & Self-Help"
+        primarySourceUrl="https://www.njcourts.gov/self-help/divorce"
+      />
+    </header>
+
+    <dl class="space-y-3">
+      {terms.map((t) => (
+        <div class="rounded-xl border border-border bg-surface p-5">
+          <dt class="font-serif text-lg font-bold text-ink">{t.term}</dt>
+          <dd class="mt-1.5 text-sm text-ink-muted leading-relaxed">{t.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</BaseLayout>

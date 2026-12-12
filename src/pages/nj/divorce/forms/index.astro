@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+import { NJ_DIVORCE_FORMS } from '../../../../data/nj/forms';
+
+const stages = ['All', 'Starting a Case', 'Service', 'Responding', 'Finances & Custody', 'Fee Waiver'];
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'NJ Forms & JEDS Hub' },
+];
+---
+
+<BaseLayout
+  title="NJ Divorce Forms & JEDS Hub (CN Numbers) | DivorceWalk"
+  description="Direct official NJ Courts links for CN 10486 (CLIS), CN 10482 (CIS), CN 10888/10889 (CDR), CN 11208 (Fee Waiver), CN 11112 fees, and JEDS e-filing."
+  canonicalPath="/nj/divorce/forms/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">NJ Forms &amp; JEDS Hub</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">
+        New Jersey Divorce Forms &amp; JEDS Filing Hub
+      </h1>
+      <p class="text-base text-ink-muted leading-relaxed max-w-3xl">
+        DivorceWalk never re-hosts stale PDF copies. Each row links directly to the specific official <strong>njcourts.gov</strong> form record (or clearly labeled packet instructions) so you always use the court’s current revision.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Official Forms Catalog"
+        primarySourceUrl="https://www.njcourts.gov/self-help/forms"
+      />
+    </header>
+
+    <!-- 44px Stage Filter Controls -->
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter forms by stage">
+      {stages.map((stage, i) => (
+        <button
+          type="button"
+          data-stage-filter={stage}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class:list={[
+            'stage-filter-btn dw-chip rounded-full text-xs font-semibold border transition-colors cursor-pointer',
+            i === 0
+              ? 'border-sage bg-sage text-white'
+              : 'border-border bg-surface text-ink-muted hover:border-sage hover:text-ink',
+          ]}
+        >
+          {stage}
+        </button>
+      ))}
+    </div>
+
+    <!-- Responsive Forms Table -->
+    <div tabindex="0" role="region" aria-labelledby="forms-table-caption" class="dw-table-wrapper">
+      <table class="dw-table" id="forms-table">
+        <caption id="forms-table-caption" class="visually-hidden">
+          Official New Jersey Divorce Forms by Stage
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Form &amp; CN Number</th>
+            <th scope="col">Stage</th>
+            <th scope="col">When Required &amp; Citation</th>
+            <th scope="col">Official Destination</th>
+          </tr>
+        </thead>
+        <tbody>
+          {NJ_DIVORCE_FORMS.map((form) => (
+            <tr data-stage={form.stage}>
+              <th scope="row" class="font-semibold text-ink">
+                <div>{form.title}</div>
+                <div class="mt-1 text-xs font-mono text-sage-dark">{form.cnNumber}</div>
+                <div class="text-[11px] font-normal text-ink-muted">{form.issuingBody}</div>
+              </th>
+              <td data-label="Stage">
+                <span class="inline-block whitespace-nowrap rounded-full bg-sage-light px-2.5 py-0.5 text-xs font-semibold text-sage-dark">
+                  {form.stage}
+                </span>
+              </td>
+              <td data-label="When Required" class="text-sm text-ink-muted">
+                <p>{form.whenRequired}</p>
+                <p class="mt-1 text-xs text-ink">
+                  Rule: <code>{form.ruleCitation}</code> · Checked {form.checkedDate}
+                </p>
+              </td>
+              <td data-label="Official Destination">
+                <div class="flex flex-col gap-2 items-start">
+                  <a
+                    href={form.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-umami-event="official_form_click"
+                    class="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-md bg-sage-light px-3 py-1.5 text-xs font-semibold text-sage-dark hover:bg-sage hover:text-white transition-colors"
+                  >
+                    {form.linkLabel}
+                  </a>
+                  {form.secondaryUrl && form.secondaryLabel && (
+                    <a
+                      href={form.secondaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-umami-event="official_form_click"
+                      class="inline-flex items-center whitespace-nowrap text-xs font-semibold text-ink-muted hover:text-sage-dark underline"
+                    >
+                      {form.secondaryLabel}
+                    </a>
+                  )}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- JEDS Box -->
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-3">
+      <h2 class="text-xl font-bold text-ink">Submitting Electronically via NJ Courts JEDS</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-sm text-ink-muted leading-relaxed">
+        <li>Register or log in as a self-represented user on the official <a href="https://www.njcourts.gov/self-help/jeds" target="_blank" rel="noopener noreferrer" data-umami-event="official_form_click" class="text-sage-dark font-semibold underline">NJ Courts JEDS portal ↗</a> and check current PDF size limits and processing guidelines there.</li>
+        <li>Prepare each required form as a clear individual PDF document.</li>
+        <li>For a brand-new divorce filing without a docket number yet, follow JEDS’s Family / Dissolution new-complaint submission flow (your <code>FM</code> docket number is assigned upon court intake).</li>
+        <li>Submit the applicable filing fee ($300 Complaint, +$25 if custody/parenting time is requested; $175 Answer, +$25 if custody/parenting time is requested) or upload your completed <a href="https://www.njcourts.gov/forms/11208" target="_blank" rel="noopener noreferrer" data-umami-event="official_form_click" class="text-sage-dark font-semibold underline">Fee Waiver (CN 11208) ↗</a>.</li>
+      </ol>
+    </section>
+
+    <div class="rounded-xl border border-sage/30 bg-sage-light/40 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-sage-dark">Next Step After Filing</p>
+        <p class="font-serif text-xl font-bold text-ink mt-0.5">How to serve your spouse within NJ Court Rules (R. 4:4)</p>
+      </div>
+      <a href="/nj/divorce/serving-spouse/" class="inline-flex min-h-[44px] items-center rounded-lg bg-sage px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-dark">
+        Read Service Guide →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.stage-filter-btn');
+    const rows = document.querySelectorAll<HTMLTableRowElement>('#forms-table tbody tr');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.stageFilter || 'All';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'stage-filter-btn dw-chip rounded-full text-xs font-semibold border transition-colors cursor-pointer border-sage bg-sage text-white'
+            : 'stage-filter-btn dw-chip rounded-full text-xs font-semibold border transition-colors cursor-pointer border-border bg-surface text-ink-muted hover:border-sage hover:text-ink';
+        });
+
+        rows.forEach((row) => {
+          row.style.display = selected === 'All' || row.dataset.stage === selected ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

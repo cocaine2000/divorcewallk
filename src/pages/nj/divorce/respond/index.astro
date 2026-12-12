@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Served Papers (35 Days)' },
+];
+---
+
+<BaseLayout
+  title="Served Divorce Papers in NJ? 35-Day Guide | DivorceWalk"
+  description="What to do after being served a NJ Divorce Complaint: 35-day response rule, $175 (+$25 custody) fee, Answer vs. Counterclaim, Default, and safety help."
+  canonicalPath="/nj/divorce/respond/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Responding (35 Days)</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <span class="inline-block rounded-full bg-amber-bg px-3 py-1 text-xs font-semibold text-amber-ink">
+        Rule-Based Deadline · NJ Court Rules R. 4:6-1 &amp; R. 5:4-3
+      </span>
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">
+        Served Divorce Papers in New Jersey? Your 35-Day Guide
+      </h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        If you were served with a New Jersey Summons and Complaint for Divorce, <strong>do not ignore the paperwork</strong>. Under NJ Court Rules, you generally have <strong>35 calendar days</strong> from the date of service to file a formal written response with the Superior Court Family Division.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Divorce Self-Help"
+        primarySourceUrl="https://www.njcourts.gov/self-help/divorce"
+      />
+    </header>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-4">
+      <h2 class="text-2xl font-bold text-ink">Your 3 Main Response Options ($175 Base Fee)</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-border bg-paper p-4 space-y-1.5">
+          <h3 class="text-base font-bold text-ink">1. General Appearance</h3>
+          <p class="text-sm text-ink-muted">
+            You do not contest the divorce itself, but want to be heard on specific issues like custody, child support, alimony, or equitable distribution.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border bg-paper p-4 space-y-1.5">
+          <h3 class="text-base font-bold text-ink">2. Answer</h3>
+          <p class="text-sm text-ink-muted">
+            You admit or deny each numbered paragraph in your spouse’s Complaint and preserve your right to participate in every conference, mediation, and MESP.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border bg-paper p-4 space-y-1.5">
+          <h3 class="text-base font-bold text-ink">3. Answer &amp; Counterclaim</h3>
+          <p class="text-sm text-ink-muted">
+            You respond to the Complaint <em>and</em> assert your own affirmative requests (such as alimony, custody terms, or specific property division).
+          </p>
+        </div>
+      </div>
+      <p class="text-sm text-ink-muted leading-relaxed">
+        <strong>Official Fee:</strong> The Defendant response fee is <strong>$175</strong>, plus <strong>$25 ($200 total)</strong> if custody or parenting time is at issue (<a href="https://www.njcourts.gov/forms/11112" target="_blank" rel="noopener noreferrer" data-umami-event="official_form_click" class="text-sage-dark font-semibold underline">CN 11112 Fee Schedule ↗</a>). Low-income litigants can submit a <a href="https://www.njcourts.gov/forms/11208" target="_blank" rel="noopener noreferrer" data-umami-event="official_form_click" class="text-sage-dark font-semibold underline">Fee Waiver Request (CN 11208) ↗</a>.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-amber-ink/20 bg-amber-bg/70 p-6 space-y-2">
+      <h2 class="text-xl font-bold text-amber-ink">What Happens If You Miss the 35-Day Deadline?</h2>
+      <p class="text-sm text-ink leading-relaxed">
+        If no responsive pleading is filed within 35 days, the plaintiff may ask the court to enter <strong>Default</strong>. While NJ courts still require a Notice of Proposed Final Judgment before finalizing financial or custody terms at a default hearing, entering default puts you at a major procedural disadvantage and can be expensive to vacate.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-3">
+      <h2 class="text-xl font-bold text-ink">Immediate 5-Step Checklist After Being Served</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-sm text-ink-muted leading-relaxed">
+        <li><strong>Write down the exact date you were served</strong> and count 35 calendar days forward.</li>
+        <li><strong>Check the County &amp; Docket Number (<code>FM-...</code>)</strong> printed at the top of the Complaint, then open that <a href="/nj/counties/" class="text-sage-dark font-semibold underline">NJ county court hub</a>.</li>
+        <li><strong>Gather core financial documents</strong> (last 3 years of taxes, pay stubs, retirement &amp; bank statements) because a <a href="https://www.njcourts.gov/forms/10482" target="_blank" rel="noopener noreferrer" class="text-sage-dark font-semibold underline">Case Information Statement (CN 10482) ↗</a> is generally due within 20 days after your Answer in contested financial cases.</li>
+        <li><strong>Consult a NJ Family Law Attorney, County Bar LRS, or Legal Aid immediately</strong> via our <a href="/nj/attorneys/" class="text-sage-dark font-semibold underline">NJ local help directory</a>.</li>
+        <li><strong>File your response via JEDS or the Family Division</strong> before Day 35 expires.</li>
+      </ol>
+    </section>
+
+    <section id="safety" class="rounded-2xl border border-alert/30 bg-alert-bg p-6 space-y-2.5">
+      <h2 class="text-xl font-bold text-alert">Domestic Violence &amp; Immediate Safety in New Jersey</h2>
+      <p class="text-sm text-ink leading-relaxed">
+        If abuse, threats, or coercive control are present, New Jersey’s Prevention of Domestic Violence Act (<code>N.J.S.A. 2C:25-17</code>) provides Temporary and Final Restraining Orders and exempts survivors from joint mediation or joint parenting classes. <a href="/nj/divorce/domestic-violence/" class="font-semibold text-alert underline">Read our full NJ Domestic Violence &amp; Restraining Orders Guide →</a>
+      </p>
+      <p class="text-sm font-semibold text-alert">
+        24/7 NJ Domestic Violence Hotline: <a href="tel:18005727233" class="whitespace-nowrap underline">1-800-572-7233 (1-800-572-SAFE)</a> · Deaf: 1-855-812-1001 · Emergency: 911
+      </p>
+    </section>
+  </div>
+</BaseLayout>

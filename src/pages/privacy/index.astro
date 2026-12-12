@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy Policy' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy (Cookie-Free & Discreet) | DivorceWalk"
+  description="DivorceWalk’s privacy-first policy: cookie-free Umami analytics, self-hosted fonts, Brevo newsletter double opt-in without open tracking, and zero case PII."
+  canonicalPath="/privacy/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-6 text-sm text-ink-muted leading-relaxed">
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Privacy Policy</h1>
+      <p class="text-xs text-ink-muted">Effective / Preview Draft: December 11, 2026</p>
+    </header>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">1. Browsing Without Accounts or Tracking Cookies</h2>
+      <p>You can read every guide, checklist, and county hub on DivorceWalk without creating an account. We self-host our fonts so your IP address is not sent to third-party font CDNs, we run zero ad networks or retargeting pixels, and we use cookie-free aggregate analytics (<strong>Umami Cloud</strong>) that collects no personally identifiable information and never tracks Quick Exit clicks.</p>
+    </section>
+
+    <section id="newsletter-preview" class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">2. Newsletter Data Processor (Brevo) &amp; Minimal Collection</h2>
+      <p>If you affirmatively confirm double opt-in to our twice-monthly NJ newsletter, <strong>Brevo</strong> processes only your email address, signup source, consent version, confirmation timestamp, NJ jurisdiction, and optional stage selection. Individual email open tracking is disabled at launch. You may unsubscribe in one click or request permanent deletion at any time (honored immediately and well within Gmail/Yahoo 48-hour and FTC CAN-SPAM standards).</p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">3. No Personal Case Details &amp; Browser Safety</h2>
+      <p>We do not collect personal case narratives, children’s names/ages, financial accounts, or domestic violence details. Remember that our <strong>Quick Exit</strong> button replaces the current tab with <code>weather.gov</code> and clears <code>sessionStorage</code>, but cannot erase prior browser history — use a private window if sharing a device.</p>
+    </section>
+  </div>
+</BaseLayout>

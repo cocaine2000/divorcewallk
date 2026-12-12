@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Attorney Advertising & Directory Standards' },
+];
+---
+
+<BaseLayout
+  title="Attorney Advertising & NJ Directory Standards | DivorceWalk"
+  description="DivorceWalk’s NJ RPC 7.1–7.4 directory standards: free basic listings, no pay-per-lead referral fees (ACPE 732 & 741), and clear verification labels."
+  canonicalPath="/attorney-advertising/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-6 text-sm text-ink-muted leading-relaxed">
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Attorney Advertising &amp; Directory Standards (NJ RPC 7.1–7.4)</h1>
+      <p class="text-xs text-ink-muted">Preview Policy — Subject to NJ Legal Ethics Counsel Sign-Off Before Accepting Paid Placements</p>
+    </header>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">1. Informational Directory, Not a Lawyer Referral Service</h2>
+      <p>DivorceWalk does not recommend, endorse, or match users to a specific lawyer for a fee. Readers contact County Bar Lawyer Referral Services, Legal Services of NJ, or listed private attorneys and mediators directly.</p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">2. No Pay-Per-Lead or Fee-Splitting Arrangements</h2>
+      <p>In alignment with New Jersey Rules of Professional Conduct (<code>RPC 5.4</code>, <code>RPC 7.2</code>, <code>RPC 7.3</code>) and NJ Supreme Court ethics opinions (including <strong>ACPE Joint Opinion 732 / CAA 44</strong> and <strong>ACPE Joint Opinion 741</strong>), DivorceWalk does not charge per-retained-client fees, percentage splits, or disguised per-lead referral fees. Basic verified profiles are free; any future optional featured listings will be flat-fee advertising placements clearly labeled <em>“Attorney Advertisement / Sponsored.”</em></p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-2">
+      <h2 class="text-xl font-bold text-ink">3. Credential Verification &amp; NJ Supreme Court Certification (RPC 7.4)</h2>
+      <p>The designation <strong>“NJ Supreme Court Certified Matrimonial Law Attorney”</strong> is displayed only for attorneys confirmed as currently certified by the New Jersey Supreme Court Board on Attorney Certification (Rule 1:39). Languages, fee policies, and virtual consultation options are explicitly labeled as provider-reported unless independently verified.</p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../components/ReviewBanner.astro';
+import { NJ_COUNTIES } from '../../../data/nj/counties';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'New Jersey', href: '/nj/' },
+  { label: 'All 21 Counties' },
+];
+---
+
+<BaseLayout
+  title="All 21 New Jersey County Divorce Court Hubs | DivorceWalk"
+  description="Find your New Jersey Superior Court Family Division courthouse address, main phone, vicinage, JEDS filing guidance, Bar referral, and legal aid across all 21 counties."
+  canonicalPath="/nj/counties/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/" class="hover:text-sage hover:underline">New Jersey</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">All 21 Counties</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">
+        All 21 New Jersey County Family Court Hubs
+      </h1>
+      <p class="text-base text-ink-muted max-w-3xl leading-relaxed">
+        New Jersey’s 21 counties are organized into 15 Superior Court Vicinages. Confirm your venue under <strong>Rule 5:7-1</strong>, then open your county hub for Family Division addresses, phones, ombudsman links, Sheriff civil process, County Bar referral, and Legal Services of NJ.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Courts Superior Court Locations"
+        primarySourceUrl="https://www.njcourts.gov/courts/superior"
+      />
+    </header>
+
+    <!-- Live Search Filter -->
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border bg-surface p-4">
+      <div class="flex-1 max-w-md">
+        <label for="county-search" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">
+          Filter by County, City, or Vicinage
+        </label>
+        <input
+          type="search"
+          id="county-search"
+          placeholder="e.g., Middlesex, Newark, Hackensack, Vicinage 13..."
+          class="w-full min-h-[44px] rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink"
+        />
+      </div>
+      <p id="county-count" class="text-xs font-semibold text-sage-dark" aria-live="polite">
+        Showing all 21 New Jersey counties
+      </p>
+    </div>
+
+    <!-- 21 County Grid -->
+    <div id="counties-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {NJ_COUNTIES.map((county) => (
+        <article
+          class="county-card flex flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-2xs"
+          data-search={`${county.name} ${county.seatCity} ${county.vicinage} ${county.courthouseName}`.toLowerCase()}
+        >
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-sage-dark">{county.vicinage}</span>
+              <span class:list={[
+                'rounded-full px-2 py-0.5 text-[11px] font-semibold',
+                county.detailLevel === 'deep'
+                  ? 'bg-sage-light text-sage-dark'
+                  : 'bg-paper border border-border text-ink-muted',
+              ]}>
+                {county.detailLevel === 'deep' ? 'Deep Hub' : 'County Basics'}
+              </span>
+            </div>
+            <h2 class="text-xl font-bold text-ink">{county.name}</h2>
+            <p class="text-sm font-medium text-ink">{county.courthouseName}</p>
+            <p class="text-xs text-ink-muted">{county.hearingAddress}</p>
+            <p class="text-xs text-ink-muted pt-1">
+              Phone: <strong class="text-ink">{county.mainPhone}</strong>
+            </p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3 border-t border-border pt-3 text-sm font-semibold">
+            <a href={`/nj/counties/${county.slug}/divorce/`} class="text-sage-dark hover:underline">
+              Open Court Hub →
+            </a>
+            <a href={`/nj/counties/${county.slug}/divorce-lawyers/`} class="text-ink-muted hover:text-ink">
+              Local Help &amp; Directory
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('county-search') as HTMLInputElement | null;
+    const cards = document.querySelectorAll<HTMLElement>('.county-card');
+    const counter = document.getElementById('county-count');
+
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = !q || (card.dataset.search || '').includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (counter) {
+        counter.textContent =
+          shown === 21
+            ? 'Showing all 21 New Jersey counties'
+            : `Showing ${shown} of 21 New Jersey counties`;
+      }
+    });
+  </script>
+</BaseLayout>

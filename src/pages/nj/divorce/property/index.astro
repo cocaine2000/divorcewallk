@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReviewBanner from '../../../../components/ReviewBanner.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'NJ Divorce Guide', href: '/nj/divorce/' },
+  { label: 'Equitable Distribution' },
+];
+---
+
+<BaseLayout
+  title="Equitable Distribution in NJ (Property & Debts) | DivorceWalk"
+  description="How New Jersey divides marital assets and debts under N.J.S.A. 2A:34-23.1: equitable vs. 50/50, separate property, marital home, retirement/QDROs, and debts."
+  canonicalPath="/nj/divorce/property/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-sage hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/nj/divorce/" class="hover:text-sage hover:underline">NJ Divorce Guide</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">Equitable Distribution</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Equitable Distribution in New Jersey (N.J.S.A. 2A:34-23.1)</h1>
+      <p class="text-base text-ink-muted leading-relaxed">
+        New Jersey is an <strong>equitable distribution</strong> state — meaning marital assets and marital debts are divided <em>fairly</em>, not automatically 50/50, based on statutory factors listed in <code>N.J.S.A. 2A:34-23.1</code>.
+      </p>
+      <ReviewBanner
+        primarySourceLabel="NJ Legislature N.J.S.A. 2A:34-23.1"
+        primarySourceUrl="https://www.njleg.state.nj.us/"
+      />
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">Marital Property (Subject to Division)</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Generally includes property, equity, retirement contributions, stock/RSU awards earned, and debts accumulated by either spouse from the <strong>date of marriage</strong> to the <strong>date the Divorce Complaint is filed</strong> — regardless of whose name is on the title.
+        </p>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 class="text-lg font-bold text-ink">Exempt / Separate Property</h2>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          Assets owned strictly before marriage, third-party gifts to one spouse alone, and inheritances generally remain exempt — <em>unless</em> commingled into joint marital accounts or transmuted into joint title.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-6 space-y-3 text-sm text-ink-muted leading-relaxed">
+      <h2 class="text-xl font-bold text-ink">High-Stakes Items That Usually Need Professional Review</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong class="text-ink">The Marital Home:</strong> Buyout + mortgage refinancing deadlines vs. listing for sale and splitting net equity.</li>
+        <li><strong class="text-ink">401(k)s, IRAs &amp; NJ Public Pensions:</strong> Dividing employer retirement plans without early-withdrawal tax penalties typically requires a separate court-approved <strong>Qualified Domestic Relations Order (QDRO)</strong>.</li>
+        <li><strong class="text-ink">Businesses &amp; Executive Compensation:</strong> Closely held businesses, deferred bonuses, and unvested stock options require careful valuation and tracing.</li>
+      </ul>
+      <p>Every contested asset disclosure starts with the <a href="https://www.njcourts.gov/forms/10482" target="_blank" rel="noopener noreferrer" data-umami-event="official_form_click" class="text-sage-dark font-semibold underline">Family Part Case Information Statement (CN 10482) ↗</a>.</p>
+    </section>
+  </div>
+</BaseLayout>
