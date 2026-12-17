@@ -68,6 +68,21 @@
   padding: 0.5rem 0.9rem;
 }
 
+/* Guaranteed active styling for accessible filter toggle buttons */
+.blog-filter-btn[aria-pressed="true"],
+.stage-filter-btn[aria-pressed="true"] {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: #ffffff;
+}
+
+.blog-filter-btn[aria-pressed="false"],
+.stage-filter-btn[aria-pressed="false"] {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-ink-muted);
+}
+
 /* Native accessible accordion */
 .dw-accordion details {
   border: 1px solid var(--color-border);
