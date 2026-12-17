@@ -102,7 +102,7 @@ const { context = 'NJ Divorce Preparation Checklist' } = Astro.props;
 <script>
   const form = document.getElementById('dw-newsletter-form') as HTMLFormElement | null;
   const status = document.getElementById('nl-status');
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.checkValidity()) {
       const firstInvalid = form.querySelector(':invalid') as HTMLElement | null;
@@ -110,9 +110,34 @@ const { context = 'NJ Divorce Preparation Checklist' } = Astro.props;
       form.reportValidity();
       return;
     }
+
+    const emailInput = form.querySelector<HTMLInputElement>('#nl-email');
+    const stageSelect = form.querySelector<HTMLSelectElement>('#nl-stage');
+    if (status) status.textContent = 'Submitting...';
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: emailInput?.value.trim() || '',
+          stage: stageSelect?.value || '',
+          source: window.location.pathname,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (status) status.textContent = data.message;
+        form.reset();
+        return;
+      }
+    } catch {
+      // Fall through cleanly when running locally without Cloudflare Functions
+    }
+
     if (status) {
       status.innerHTML =
-        'Local Preview: Form validated. Brevo live API endpoint will be connected before launch — meanwhile you can <a href="/nj-divorce-prep-checklist.html" class="underline font-bold">open the NJ Prep Checklist directly</a>.';
+        'Local Preview: Form validated (live Brevo double opt-in activates on Cloudflare once BREVO_API_KEY is set). Meanwhile, <a href="/nj-divorce-prep-checklist.html" class="underline font-bold">open the NJ Prep Checklist directly</a>.';
     }
     form.reset();
   });

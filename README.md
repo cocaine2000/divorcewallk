@@ -40,4 +40,8 @@ This fails the build if any `[Sample Listing]` placeholder remains in `dist/`.
 - `/nj/attorneys/` & `/nj/counties/<county>/divorce-lawyers/` — Legal Aid, County Bar Referrals & Directory Framework (`noindex` while preview samples are active)
 - `/about/`, `/contact/`, `/editorial-policy/`, `/privacy/`, `/terms/`, `/attorney-advertising/`, `/404.html`
 - `/nj-divorce-prep-checklist.html` — Printable/Downloadable NJ Prep Checklist
+- `/blog/` & `/blog/<slug>/` — SEO Blog Content Collection + 3 NJ Launch Articles
+- `/rss.xml` — RSS Feed (`@astrojs/rss`)
+- `functions/api/newsletter.ts` — Cloudflare Pages Function for Brevo Double Opt-In (`POST /api/newsletter`)
+- `DEPLOYMENT-CHECKLIST.md` — Step-by-Step Hostinger -> Cloudflare -> Umami -> Brevo -> GSC Launch Runbook
 - `/llms.txt`, `/robots.txt`, `/sitemap-index.xml`, `/favicon.svg`, `/og-default.svg`

@@ -41,8 +41,8 @@ const navLinks = [
   { href: '/nj/divorce/', label: 'NJ Guide' },
   { href: '/nj/counties/', label: 'All 21 Counties' },
   { href: '/nj/divorce/forms/', label: 'Forms' },
-  { href: '/nj/divorce/respond/', label: 'Served Papers?' },
   { href: '/nj/divorce/custody/', label: '2026 Custody' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/nj/attorneys/', label: 'Directory' },
 ];
 
@@ -74,6 +74,7 @@ if (breadcrumbs && breadcrumbs.length > 0) {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="DivorceWalk NJ Updates RSS" href="/rss.xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:title" content={title} />
@@ -136,7 +137,9 @@ if (breadcrumbs && breadcrumbs.length > 0) {
                   ? currentPath.startsWith('/nj/counties/') && !currentPath.includes('/divorce-lawyers/')
                   : link.href === '/nj/attorneys/'
                     ? currentPath === '/nj/attorneys/' || currentPath.includes('/divorce-lawyers/')
-                    : currentPath === link.href;
+                    : link.href === '/blog/'
+                      ? currentPath.startsWith('/blog/')
+                      : currentPath === link.href;
             return (
               <a
                 href={link.href}
@@ -265,6 +268,8 @@ if (breadcrumbs && breadcrumbs.length > 0) {
             <li><a href="/nj/divorce/alimony/" class="hover:text-white hover:underline">Alimony &amp; Support</a></li>
             <li><a href="/nj/divorce/property/" class="hover:text-white hover:underline">Equitable Distribution</a></li>
             <li><a href="/nj/divorce/glossary/" class="hover:text-white hover:underline">NJ Divorce Glossary</a></li>
+            <li><a href="/blog/" class="hover:text-white hover:underline">Blog &amp; Law Updates</a></li>
+            <li><a href="/rss.xml" class="hover:text-white hover:underline">RSS Feed</a></li>
           </ul>
         </div>
 

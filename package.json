@@ -21,6 +21,7 @@
   "homepage": "https://github.com/cocaine2000/divorcewallk#readme",
   "description": "",
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/newsreader": "^5.3.1",
