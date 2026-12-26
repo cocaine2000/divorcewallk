@@ -1,4 +1,5 @@
+# Temporary Soft-Launch Shield (Option A: Hidden from Search Engines)
+# When ready to launch on Google & Bing, replace Disallow: / with Allow: /
+# and set PUBLIC_ALLOW_INDEXING=true in Cloudflare environment variables.
 User-agent: *
-Allow: /
-
-Sitemap: https://divorcewalk.com/sitemap-index.xml
+Disallow: /

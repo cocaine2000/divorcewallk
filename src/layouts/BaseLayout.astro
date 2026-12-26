@@ -35,6 +35,10 @@ const siteBase = Astro.site ?? new URL('https://divorcewalk.com');
 const canonicalUrl = new URL(canonicalPath, siteBase).toString();
 const ogImageUrl = new URL('/og-default.svg', siteBase).toString();
 const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js';
+const umamiHostUrl = import.meta.env.PUBLIC_UMAMI_HOST_URL;
+const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
+const shouldNoindex = noindex || !allowIndexing;
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
@@ -75,7 +79,7 @@ if (breadcrumbs && breadcrumbs.length > 0) {
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="DivorceWalk NJ Updates RSS" href="/rss.xml" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {shouldNoindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -91,8 +95,9 @@ if (breadcrumbs && breadcrumbs.length > 0) {
     {umamiId && (
       <script
         defer
-        src="https://cloud.umami.is/script.js"
+        src={umamiScriptUrl}
         data-website-id={umamiId}
+        {...(umamiHostUrl ? { 'data-host-url': umamiHostUrl } : {})}
       ></script>
     )}
 
@@ -292,7 +297,7 @@ if (breadcrumbs && breadcrumbs.length > 0) {
 
       <div class="border-t border-white/10">
         <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>© 2026 DivorceWalk · Complete New Jersey Local Preview (21 Counties)</span>
+          <span>© 2026 DivorceWalk · New Jersey (All 21 Counties)</span>
           <span>Self-hosted fonts · Cookie-free Umami analytics · Zero ad trackers</span>
         </div>
       </div>
