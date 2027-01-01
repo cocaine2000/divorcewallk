@@ -125,10 +125,16 @@ const { context = 'NJ Divorce Preparation Checklist' } = Astro.props;
           source: window.location.pathname,
         }),
       });
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        const data = await res.json();
-        if (status) status.textContent = data.message;
+        if (status) status.textContent = data.message || 'Check your inbox to confirm your subscription.';
         form.reset();
+        return;
+      }
+      if (res.status !== 503 && data?.message) {
+        if (status) {
+          status.textContent = data.message;
+        }
         return;
       }
     } catch {
