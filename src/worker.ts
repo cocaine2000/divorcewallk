@@ -98,9 +98,6 @@ async function handleNewsletterPost(request: Request, env: Env): Promise<Respons
     return new Response(
       JSON.stringify({
         ok: false,
-        brevoStatus: brevoRes.status,
-        brevoCode,
-        brevoDetail: brevoMessage,
         message: 'Could not send confirmation email right now. Please try again later.',
       }),
       { status: 502, headers: { 'Content-Type': 'application/json' } }
